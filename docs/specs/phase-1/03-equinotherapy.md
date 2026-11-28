@@ -26,7 +26,7 @@ Página propia del programa de **terapia asistida con caballos**. Comunicar el p
 ## Orden de secciones
 
 1. PageHero (`full`) — WhatsApp + highlights
-2. EditorialSplit (`gallery`) — ceja + copy + collage 2×2 + WhatsAppCta verde
+2. EditorialSplit (`gallery`) — ceja + copy + collage 2×2 (sin CTA; WhatsApp solo en hero)
 3. InfoFacts — “Para quién” (compacto)
 4. MediaGallery (`grid`)
 5. ReviewList (`marquee` + video placeholder)
@@ -59,7 +59,7 @@ Página propia del programa de **terapia asistida con caballos**. Comunicar el p
 | Headline | El caballo como compañero de bienestar |
 | Cuerpo | Equinoterapia + vínculo + pilares (sin metodología/tarifas/equipo en el párrafo) |
 | Pulsos | Llegar · Conectar · Crecer |
-| CTA | **Escribir por WhatsApp** → mismo `WhatsAppCta` verde |
+| CTA | Ninguno (WhatsApp solo en el hero) |
 | Media | Collage 2×2 limpio (aspect bajo) |
 
 ---
@@ -107,7 +107,7 @@ ContactLocation + Footer.
 ## Criterios de aceptación
 
 - [ ] Ningún precio ni metodología inventada en el párrafo editorial
-- [ ] WhatsAppCta verde en hero y editorial
+- [ ] WhatsAppCta en hero; sin CTA WhatsApp en editorial
 - [ ] Highlights en hero; sin “Palmira” en el apoyo
 - [ ] ReviewList con video + marquee continuo
 - [ ] Componentes solo del catálogo

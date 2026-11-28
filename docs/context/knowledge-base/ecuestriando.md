@@ -140,7 +140,11 @@ Historia, misión, visión, equipo y valores (Educación, Conexión, Bienestar).
 
 ## 7. Eventos
 
-Cabalgatas, encuentros ecuestres y actividades. Fechas y fichas concretas: `[por confirmar]` (el design system muestra ejemplos tipo cabalgata navideña / encuentro ecuestre solo como referencia visual, no como hechos publicados).
+Cabalgatas, encuentros ecuestres y actividades.
+
+**Fichas reales confirmadas:** `[por confirmar]`.
+
+**Maqueta fase 1:** el sitio `/events` puede mostrar un listado provisional de demos (títulos/fechas/lugares de ejemplo) solo para validar UI. No tratarlos como calendario oficial hasta confirmar datos aquí. CTA por evento → WhatsApp.
 
 ---
 

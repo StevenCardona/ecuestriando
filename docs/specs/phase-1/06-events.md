@@ -1,14 +1,14 @@
 # Spec — Events (Eventos)
 
-**Unidad:** 6 · **Rutas:** `/events` · `/events/[slug]` · **Label UI:** Eventos  
+**Unidad:** 6 · **Ruta:** `/events` · **Label UI:** Eventos  
 **Depende de:** [`05-contact.md`](05-contact.md)  
-**Gate:** lista sin fechas inventadas; empty state limpio; detalle listo para cuando exista un evento real en KB.
+**Gate:** lista con cards; CTA WhatsApp solo en próximos; sin páginas de detalle.
 
 ---
 
 ## Objetivo
 
-Presentar cabalgatas, encuentros ecuestres y actividades del club. En fase 1 la KB no tiene fichas concretas: la maqueta muestra **estructura + vacío honesto**. Los ejemplos del design system (cabalgata navideña, etc.) son **referencia visual**, no contenido publicable.
+Presentar cabalgatas, encuentros ecuestres y actividades del club. Fase 1 muestra estructura + cards con datos de **maqueta provisional** (hasta confirmar fichas reales en KB). Sin `/events/[slug]`: la información útil vive en la card y el CTA abre WhatsApp con mensaje del evento (solo próximos).
 
 ---
 
@@ -17,29 +17,20 @@ Presentar cabalgatas, encuentros ecuestres y actividades del club. En fase 1 la 
 | Campo | Valor |
 | --- | --- |
 | `title` | Eventos · Ecuestriando |
-| `description` | Cabalgatas y encuentros ecuestres en Club Deportivo Ecuestriando, Palmira. Próximas fechas por confirmar. |
-| `h1` | Eventos ecuestres |
+| `description` | Cabalgatas y encuentros ecuestres en Club Deportivo Ecuestriando, Palmira. Pregunta por WhatsApp. |
+| `h1` | Eventos |
 | `lang` | es-CO |
-
-## SEO — detalle `/events/[slug]`
-
-| Campo | Valor |
-| --- | --- |
-| `title` | `{nombre del evento} · Ecuestriando` |
-| `description` | Desde ficha del evento (cuando exista) |
-| `h1` | Nombre del evento |
-| 404 | Si el slug no existe / no hay datos |
 
 ---
 
 ## Listado `/events` — orden de secciones
 
-1. PageHero (`compact` o `full`)
-2. EditorialSplit corto **o** párrafo de intro (preferir EditorialSplit `side` ligero / o bloque de texto con tipografía de sección — si es solo un párrafo, usar el patrón de título+body del DS sin inventar componente nuevo; si hace falta media, EditorialSplit)
-3. EventList (`grid`) — empty state si no hay ítems
-4. CtaBand (`dark`)
-5. *(shell)* ContactLocation
-6. *(shell)* Footer
+1. PageHero (`full`) — highlights, sin CTAs
+2. EventList (`grid`) — hasta 8 visibles; “Ver todos” expande con carga simulada
+3. *(shell)* ContactLocation
+4. *(shell)* Footer
+
+Sin CtaBand en esta página.
 
 ---
 
@@ -48,95 +39,62 @@ Presentar cabalgatas, encuentros ecuestres y actividades del club. En fase 1 la 
 | Campo | Contenido |
 | --- | --- |
 | Ceja | Eventos |
-| `h1` | Eventos ecuestres |
-| Apoyo | Cabalgatas, encuentros y actividades para vivir la comunidad Ecuestriando. |
-| CTA primario | **Agenda tu clase** → WhatsApp (siempre disponible) |
-| CTA secundario | **Contáctanos** → `/contact` |
-| Fact strip | Fechas y fichas: por confirmar |
-| Imagen | Encuentro / cabalgata — `[por confirmar]` |
+| `h1` | Eventos |
+| Apoyo | Vive experiencias únicas en cabalgatas, encuentros y actividades de la comunidad Ecuestriando. |
+| Highlights (3) | Sede en km 1 vía a Pradera, Palmira · Cabalgatas y encuentros publicados aquí · Escríbenos por WhatsApp si te interesa alguno |
+| CTAs | Ninguno |
+| Imagen | Encuentro / cabalgata (asset existente) |
 
 ---
 
-## 2. Intro
-
-| Campo | Contenido |
-| --- | --- |
-| Título | Comunidad en movimiento |
-| Cuerpo | En Ecuestriando organizamos y participamos en cabalgatas, encuentros ecuestres y actividades abiertas a la comunidad. Publicaremos aquí fechas y detalles cuando estén confirmados. |
-| Media | Opcional `[por confirmar]` |
-
----
-
-## 3. EventList
+## 2. EventList
 
 **Título:** Próximos eventos
 
-### Empty state (fase 1 actual)
+### Comportamiento
+
+- Orden: fecha descendente (más lejana/futura primero: Dic → Nov → Oct…).
+- Vista inicial: **8 cards** (grilla ~4×2 en desktop).
+- Si hay más de 8: botón **Ver todos los eventos →**.
+- Al clic: delay ~700 ms con skeleton/spinner; el resto se **agrega debajo**; no se quitan los de arriba; el botón desaparece.
+
+### Empty state (si no hay ítems)
 
 - Mensaje: **Próximos eventos por confirmar.**
-- Apoyo: Síguenos escribiendo por WhatsApp al **322 952 2069** o revisa esta página más adelante.
-- **No** mostrar cards de ejemplo del design system como si fueran reales.
+- Apoyo: WhatsApp **322 952 2069**.
 
-### Cuando existan eventos en KB / fase 2
-
-Cada **EventCard**:
+### EventCard
 
 | Campo | Notas |
 | --- | --- |
-| Fecha badge | Día + mes (dato real) |
-| Imagen | Asset del evento |
+| Fecha badge | Día + mes; **naranja** si próximo; muted si pasado |
+| Imagen | Asset; pasados un poco atenuados / desaturados |
 | Título | Nombre |
-| Ubicación | Lugar (sede u otro) |
-| Link | **Ver detalles** → `/events/[slug]` |
+| Ubicación | Lugar + icono pin |
+| CTA | Solo **próximos**: ícono WhatsApp + **Escríbenos** · `wa.me` con mensaje del evento. Pasados: sin CTA. CTA al fondo de la card (`mt-auto`). |
 
-Variante grilla oscura o cream según DS (cards del sistema; fondo de sección puede ser peach o cream, no un tema nuevo).
-
----
-
-## 4. CtaBand — `dark`
-
-| Campo | Contenido |
-| --- | --- |
-| Headline | ¿Quieres enterarte del próximo encuentro? |
-| Apoyo | Escríbenos y te contamos lo que se viene. |
-| CTA | **WhatsApp** → `322 952 2069` |
+Mensaje tipo: `Hola Ecuestriando, me interesa el evento "…" del …. ¿Me pueden dar más información?`
 
 ---
 
-## Detalle `/events/[slug]` — plantilla
+## Datos
 
-Solo se implementa la ruta y el layout; sin slugs inventados en build estático salvo fixtures de desarrollo **no desplegados** como contenido real.
+Modelo mínimo: `id`, `title`, `date` (YYYY-MM-DD), `location`, `image`.
 
-**Orden sugerido:**
+En fase 1 el array vive en `features/events/data/content.ts` como maqueta. Cuando existan fichas confirmadas, actualizar KB primero.
 
-1. PageHero (`compact`) — título = nombre evento; ceja fecha/lugar
-2. EditorialSplit o cuerpo largo — descripción
-3. InfoFacts — fecha, hora, lugar, aforo `[por confirmar]`
-4. MediaGallery (`strip`) — fotos del evento
-5. CtaBand — inscripción / WhatsApp
-6. ContactLocation · Footer
-
-**Campos mínimos de ficha (para fase 2 / KB futura):**
-
-| Campo | Requerido |
-| --- | --- |
-| `slug` | sí |
-| `title` | sí |
-| `date` | sí |
-| `location` | sí |
-| `summary` | sí |
-| `body` | opcional |
-| `image` | opcional |
-| `ctaLabel` / WhatsApp | opcional |
-
-Sin esos datos confirmados: no generar páginas públicas de ejemplo.
+**Sin** ruta `/events/[slug]` en esta unidad.
 
 ---
 
 ## Criterios de aceptación
 
-- [ ] `/events` no muestra fechas ni nombres de eventos inventados
-- [ ] Empty state claro y con WhatsApp
-- [ ] Ruta `[slug]` preparada sin contenido falso en producción
-- [ ] EventCard = componente de catálogo (cuando haya datos)
+- [ ] `/events` muestra cards (maqueta o datos reales), no stub
+- [ ] Hero con 3 highlights y sin botones Agenda/Contáctanos
+- [ ] Sin CtaBand
+- [ ] CTA WhatsApp solo en eventos próximos (label **Escríbenos** + ícono)
+- [ ] Pasados atenuados, badge no primary
+- [ ] Máximo 8 visibles al inicio; expand + carga simulada si hay más
+- [ ] Orden por fecha descendente
+- [ ] Sin páginas de detalle
 - [ ] Shell ContactLocation + Footer presentes

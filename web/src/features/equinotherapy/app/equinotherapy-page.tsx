@@ -37,7 +37,6 @@ export function EquinotherapyPage() {
         headline={editorial.headline}
         body={editorial.body}
         pulses={editorial.pulses}
-        cta={editorial.cta}
         images={editorial.images}
       />
 

@@ -48,11 +48,6 @@ export const equinotherapyContent = {
         text: "El bienestar se construye encuentro a encuentro.",
       },
     ],
-    cta: {
-      label: "Escribir por WhatsApp",
-      href: getWhatsAppUrl(equinotherapyWhatsAppMessage),
-      message: equinotherapyWhatsAppMessage,
-    },
     images: [
       {
         src: "/images/socios.webp",

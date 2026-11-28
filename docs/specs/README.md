@@ -54,7 +54,7 @@ Datos solo de la KB. Si falta un hecho: marcar `[por confirmar]` y no inventar c
 | Equinoterapia | `/equinotherapy` | [`phase-1/03-equinotherapy.md`](phase-1/03-equinotherapy.md) |
 | Nosotros | `/about` | [`phase-1/04-about.md`](phase-1/04-about.md) |
 | Contacto | `/contact` | [`phase-1/05-contact.md`](phase-1/05-contact.md) |
-| Eventos | `/events` (+ `/events/[slug]`) | [`phase-1/06-events.md`](phase-1/06-events.md) |
+| Eventos | `/events` | [`phase-1/06-events.md`](phase-1/06-events.md) |
 
 Nav labels (ES) ↔ paths (EN): Inicio `/` · Escuela `/school` · Equinoterapia `/equinotherapy` · Nosotros `/about` · Eventos `/events` · Contacto `/contact`.
 

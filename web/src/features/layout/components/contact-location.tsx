@@ -55,7 +55,12 @@ export function ContactLocation() {
           </ul>
 
           <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-start">
-            <WhatsAppCta size="lg" className="w-full sm:w-auto" />
+            <WhatsAppCta
+              size="lg"
+              label="Chatea con nosotros"
+              message="Hola Ecuestriando, tengo una consulta."
+              className="w-full sm:w-auto"
+            />
             <SocialLinks
               variant="icon"
               className="hidden sm:flex"

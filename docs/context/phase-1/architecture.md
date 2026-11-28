@@ -44,8 +44,7 @@ No separate custom backend in phase 1 beyond Next route handlers. Chatbot and pa
 | Equinoterapia | `/equinotherapy` | Therapy program |
 | Nosotros | `/about` | About |
 | Contacto | `/contact` | Dedicated contact page |
-| Eventos | `/events` | List |
-| Evento (detalle) | `/events/[slug]` | When event detail is needed |
+| Eventos | `/events` | List + WhatsApp por card (sin detalle en fase 1) |
 | Studio | `/studio` | Phase 2 |
 
 Public routes use English paths only. Do not add Spanish path aliases unless a later SEO migration explicitly requires redirects.
@@ -68,7 +67,6 @@ web/
         contact/page.tsx
         events/
           page.tsx
-          [slug]/page.tsx
       studio/[[...tool]]/        # Phase 2
     features/
       home/

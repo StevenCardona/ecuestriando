@@ -244,13 +244,13 @@ Franja o lista de hechos cortos (horario, duración, público, política).
 
 ## EventList / EventCard
 
-**EventCard:** fecha badge · imagen · título · ubicación · “Ver detalles” → `/events/[slug]`.
+**EventCard:** fecha badge · imagen · título · ubicación. Próximos: badge primary + CTA **Escríbenos** (ícono WhatsApp + `wa.me` con mensaje del evento), alineado al pie (`mt-auto`). Pasados: atenuados, badge muted, sin CTA. Sin página de detalle.
 
-**EventList:** grilla/lista de cards.
+**EventList:** grilla de cards. Orden por fecha descendente (más lejana/futura primero). Vista inicial 8; si hay más, botón **Ver todos los eventos** expande in-place con carga simulada (~700 ms) y agrega el resto debajo.
 
-**Sin eventos confirmados en KB:** estado vacío — *“Próximos eventos por confirmar”*. No publicar ejemplos del design system (cabalgata navideña, etc.) como hechos.
+**Sin ítems:** estado vacío — *“Próximos eventos por confirmar”*.
 
-**Variantes:** `grid` · `detail` (página `[slug]`).
+**Variante:** `grid`.
 
 ---
 
@@ -317,6 +317,8 @@ import {
   ReviewList,
   PricingCards,
   InfoFacts,
+  EventList,
+  EventCard,
   CtaBand,
 } from "@/shared/components/sections"
 ```
@@ -341,7 +343,7 @@ Todas las secciones del catálogo son **dumb** (solo props). El smart layer vive
 | PricingCards | | ✓ | | | | |
 | InfoFacts | | ✓ | ✓ | | | |
 | EventList | | | | | | ✓ |
-| CtaBand | | ✓ | | | | ✓ |
+| CtaBand | | ✓ | | | | |
 | ContactChannels | | | | | ✓ | |
 | ContactLocation (shell) | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | TeamGrid | | | | ✓* | | |
