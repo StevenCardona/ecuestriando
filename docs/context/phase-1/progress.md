@@ -25,7 +25,7 @@ This board tracks docs readiness and build units.
 | Foundation | [`00-foundation.md`](../../specs/phase-1/00-foundation.md) | Done |
 | Home | [`01-home.md`](../../specs/phase-1/01-home.md) | Done |
 | School | [`02-school.md`](../../specs/phase-1/02-school.md) | Done |
-| Equinotherapy | [`03-equinotherapy.md`](../../specs/phase-1/03-equinotherapy.md) | Not started |
+| Equinotherapy | [`03-equinotherapy.md`](../../specs/phase-1/03-equinotherapy.md) | Done |
 | About | [`04-about.md`](../../specs/phase-1/04-about.md) | Not started |
 | Contact | [`05-contact.md`](../../specs/phase-1/05-contact.md) | Not started |
 | Events | [`06-events.md`](../../specs/phase-1/06-events.md) | Not started |
@@ -36,5 +36,6 @@ This board tracks docs readiness and build units.
 - Home alineado al design system: Hero + QuickLinksStrip + Gallery + StatsBand (avales) + ProgramGrid overlay + FAQ; fotos reales en `public/images`.
 - School: Hero (Google 4,6/67) · ClassSession KB · Gallery · Caballos · Reseñas · Profesores · Precios · FAQ (ausencias). Sin CtaBand ni otros programas.
 - Home: ReviewList antes del FAQ; anclas estimulación/edad/monta → WhatsApp.
-- Shared: PageHero degradado L→R; MediaGallery mobile 1 tile/fila; favicon `logo.ico`.
+- Equinotherapy: Hero + highlights · Editorial `gallery` (WhatsAppCta verde, Llegar/Conectar/Crecer) · Para quién · Gallery · Reviews+video · FAQ. Marquee ReviewList sin huecos.
+- Shared: PageHero degradado L→R; MediaGallery mobile 1 tile/fila; favicon `logo.ico`; tonos opcionales cream/peach en secciones.
 - Visual: tokens DS, gradiente cream/peach, nav activa naranja, pills.

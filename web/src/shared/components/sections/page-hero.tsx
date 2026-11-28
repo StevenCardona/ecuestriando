@@ -9,6 +9,8 @@ type Cta = {
   label: string
   href: string
   external?: boolean
+  /** Prefills WhatsApp when primary CTA is external */
+  message?: string
 }
 
 type Badge = {
@@ -22,6 +24,8 @@ type PageHeroProps = {
   variant?: "full" | "compact"
   title: string
   support: string
+  /** Short one-line facts under the support copy */
+  highlights?: readonly string[]
   primaryCta?: Cta
   secondaryCta?: Cta
   image: { src: string; alt: string }
@@ -34,6 +38,7 @@ export function PageHero({
   variant = "full",
   title,
   support,
+  highlights,
   primaryCta,
   secondaryCta,
   image,
@@ -130,11 +135,32 @@ export function PageHero({
         <p className="mt-5 max-w-3xl text-base leading-relaxed text-cream/95 md:text-lg lg:max-w-4xl lg:text-xl">
           {support}
         </p>
+        {highlights?.length ? (
+          <ul className="mt-5 flex max-w-3xl flex-col gap-2 text-left lg:max-w-4xl">
+            {highlights.map((item) => (
+              <li
+                key={item}
+                className="flex items-start gap-2.5 text-sm text-cream/90 md:text-base"
+              >
+                <span
+                  className="mt-2 size-1.5 shrink-0 rounded-full bg-primary"
+                  aria-hidden
+                />
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
+        ) : null}
         {primaryCta || secondaryCta ? (
           <div className="mt-8 flex flex-col items-start gap-3 sm:flex-row">
             {primaryCta ? (
               primaryCta.external ? (
-                <WhatsAppCta size="lg" label={primaryCta.label} showArrow />
+                <WhatsAppCta
+                  size="lg"
+                  label={primaryCta.label}
+                  message={primaryCta.message}
+                  showArrow
+                />
               ) : (
                 <Link
                   href={primaryCta.href}

@@ -1,5 +1,12 @@
-﻿import StubPage from "@/features/layout/components/stub-page"
+﻿import type { Metadata } from "next"
+import { EquinotherapyPage } from "@/features/equinotherapy/app/equinotherapy-page"
+import { equinotherapyContent } from "@/features/equinotherapy/data/content"
 
-export default function EquinotherapyPage() {
-  return <StubPage title="Equinoterapia" />
+export const metadata: Metadata = {
+  title: { absolute: equinotherapyContent.seo.title },
+  description: equinotherapyContent.seo.description,
+}
+
+export default function Page() {
+  return <EquinotherapyPage />
 }

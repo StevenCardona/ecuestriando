@@ -21,6 +21,7 @@ Banner a sangre (LCP). Una imagen de fondo con overlay legible; copy encima.
 | `badges` (opcional) | `{ src, alt, label }[]` — logos + nombre (ej. Fedequinas, Asdeoccidente). Omitir en Escuela. |
 | `h1` / `title` | Un solo H1 de la página; tipografía ancha y legible |
 | Apoyo | 1–2 frases Inter |
+| `highlights` (opcional) | 2–3 bullets de una línea bajo el apoyo (ej. Equinoterapia) |
 | CTA primario | Button Primary (WhatsApp o ruta) |
 | CTA secundario (opcional) | Button Secondary o text link |
 | `image` | `priority` en `full` |
@@ -119,9 +120,11 @@ Presentación narrativa (no lista básica). Patrón editorial del design system.
 
 | Campo | Notas |
 | --- | --- |
-| Media | Foto grande (persona–caballo / sede) |
+| Media | Foto grande (persona–caballo / sede) o collage (`gallery`) |
+| `eyebrow` (opcional) | Ceja naranja uppercase encima del headline |
 | Panel | Fondo cream/blanco; cita slogan o headline; cuerpo; CTA opcional |
 | Pulsos (opcional) | 2–3 frases cortas numeradas o con label (llegar · vincularse · transformar) |
+| CTA | Si es WhatsApp → mismo `WhatsAppCta` verde del sitio (label configurable) |
 
 **Variantes**
 
@@ -130,6 +133,7 @@ Presentación narrativa (no lista básica). Patrón editorial del design system.
 | `overlay` | Desktop: panel superpuesto sobre la foto. Mobile: foto arriba, panel debajo (sin solape apretado) |
 | `side` | Dos columnas clásicas (media | copy), sin overlay |
 | `dark` | Banda secondary con copy claro (uso puntual Nosotros / cierre) |
+| `gallery` | Copy a la izquierda; collage 2×2 limpio (aspect bajo, gaps uniformes) a la derecha. Mobile: copy + grilla. Sin card enmarcada. |
 
 Reutilizable en Home, Escuela (método Lupe), Nosotros, Equinoterapia.
 
@@ -173,18 +177,20 @@ Grilla de programas / accesos.
 
 ## ReviewList
 
-Prueba social (estructura tipo Google / reseñas reales) + slot de video opcional.
+Prueba social (estructura tipo Google / reseñas reales) + slot de video opcional. **Un solo componente** para todas las páginas: cambia solo el content (título, apoyo, ítems, video, badge).
 
 | Campo | Notas |
 | --- | --- |
-| Título | Ej. “Así se vive la escuela” |
-| Apoyo | Opcional; puede mencionar “Más de 67 opiniones” |
-| Ítems | Cita · nombre · origen (Google / etc.) · foto opcional · rating solo si es real |
-| `video` (opcional) | URL embed. Sin URL: placeholder 16/9 honesto (“Video por confirmar”), no fingir play |
+| Título | Ej. “Así se vive la escuela” / “Lo que dicen las familias” |
+| Apoyo | Opcional |
+| Ítems | Cita · nombre · origen (Google / etc.) · rating solo si es real |
+| `showGoogleBadge` | Opcional — pill 4,6 / 67 |
+| `video` (opcional) | URL embed. Sin URL: placeholder honesto, no fingir play |
+| `tone` | `cream` (default) · `peach` |
 
 **Estado sin citas:** se puede mostrar la sección si hay `video` o refuerzo Google; **no** inventar reseñas.
 
-**Variantes:** `cards` · `marquee` (dos filas en direcciones opuestas, lento; reduced-motion → grilla).
+**Variantes:** `cards` · `marquee` (dos filas opuestas; track repetido hasta cubrir viewport — loop sin huecos; reduced-motion → grilla).
 
 ---
 
@@ -227,10 +233,12 @@ Franja o lista de hechos cortos (horario, duración, público, política).
 
 | Campo | Notas |
 | --- | --- |
-| Ítems | Label + valor (solo KB) |
-| Uso | Escuela (55 min, martes–sábado, etc.); Home fact strip puede vivir dentro de PageHero |
+| Ítems | Label + valor (solo KB); en `row`, icono + label en la misma fila |
+| `compact` | Menos padding vertical de sección |
+| `tone` | `cream` (default) · `peach` |
+| Uso | Escuela (55 min, martes–sábado, etc.); Equinoterapia “Para quién”; Home fact strip puede vivir dentro de PageHero |
 
-**Variante:** `row` (icono + texto) · `stacked`.
+**Variante:** `row` (icono + título en fila, valor debajo) · `stacked`.
 
 ---
 
@@ -328,12 +336,12 @@ Todas las secciones del catálogo son **dumb** (solo props). El smart layer vive
 | MediaGallery | ✓ featured | ✓ | ✓ | ✓ | | |
 | EditorialSplit | | opcional | ✓ | ✓ | | |
 | ProgramGrid | ✓ overlay | ✓ caballos/profs | | | | |
-| ReviewList | ✓ | ✓ + video | | | | |
+| ReviewList | ✓ | ✓ + video | ✓ | | | |
 | FaqList | ✓ | ✓ | ✓ | | opcional | |
 | PricingCards | | ✓ | | | | |
-| InfoFacts | | ✓ | | | | |
+| InfoFacts | | ✓ | ✓ | | | |
 | EventList | | | | | | ✓ |
-| CtaBand | | ✓ | ✓ | | | ✓ |
+| CtaBand | | ✓ | | | | ✓ |
 | ContactChannels | | | | | ✓ | |
 | ContactLocation (shell) | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | TeamGrid | | | | ✓* | | |

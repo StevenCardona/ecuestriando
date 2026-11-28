@@ -1,4 +1,5 @@
 ﻿import Image from "next/image"
+import { cn } from "@/shared/lib/utils"
 
 type GalleryItem = {
   src: string
@@ -9,10 +10,17 @@ type GalleryItem = {
 
 type MediaGalleryProps = {
   variant?: "featured" | "grid" | "strip"
+  /** Optional section background. Omit to keep the previous transparent look. */
+  tone?: "cream" | "peach"
   title?: string
   support?: string
   items: readonly GalleryItem[]
 }
+
+const toneClass = {
+  cream: "bg-cream",
+  peach: "bg-peach",
+} as const
 
 function GalleryTile({
   item,
@@ -50,6 +58,7 @@ function GalleryTile({
 
 export function MediaGallery({
   variant = "featured",
+  tone,
   title,
   support,
   items,
@@ -57,7 +66,12 @@ export function MediaGallery({
   const [featured, ...rest] = items
 
   return (
-    <section className="pt-8 pb-14 lg:pt-12 lg:pb-20">
+    <section
+      className={cn(
+        "pt-8 pb-14 lg:pt-12 lg:pb-20",
+        tone ? toneClass[tone] : null
+      )}
+    >
       <div className="mx-auto max-w-7xl px-5 lg:px-12">
         {title ? (
           <h2 className="text-center font-display text-3xl font-bold text-secondary lg:text-left lg:text-4xl">
@@ -115,7 +129,7 @@ export function MediaGallery({
             ))}
           </div>
         ) : (
-          <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3">
+          <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-2 xl:grid-cols-4">
             {items.map((item) => (
               <GalleryTile
                 key={item.src + item.title}

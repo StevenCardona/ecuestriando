@@ -13,6 +13,8 @@ type Review = {
 
 type ReviewListProps = {
   variant?: "cards" | "marquee"
+  /** Section background. Default cream keeps existing pages unchanged. */
+  tone?: "cream" | "peach"
   title: string
   support?: string
   emptyMessage?: string
@@ -24,6 +26,11 @@ type ReviewListProps = {
   }
   showGoogleBadge?: boolean
 }
+
+const toneClass = {
+  cream: "bg-cream",
+  peach: "bg-peach",
+} as const
 
 function ReviewCard({
   item,
@@ -61,6 +68,15 @@ function ReviewCard({
   )
 }
 
+/** Enough copies so the track is always wider than the viewport (seamless -50% loop). */
+function buildSeamlessTrack(items: readonly Review[], copies = 8) {
+  const track: Review[] = []
+  for (let i = 0; i < copies; i += 1) {
+    track.push(...items)
+  }
+  return track
+}
+
 function MarqueeRow({
   items,
   direction,
@@ -68,13 +84,17 @@ function MarqueeRow({
   items: readonly Review[]
   direction: "left" | "right"
 }) {
-  const doubled = [...items, ...items]
+  if (!items.length) return null
+
+  const sequence = buildSeamlessTrack(items)
+  // Exact duplicate for translateX(-50%) loop with no gap
+  const doubled = [...sequence, ...sequence]
 
   return (
     <div className="overflow-hidden">
       <div
         className={cn(
-          "flex w-max gap-4 px-4",
+          "flex w-max gap-4",
           direction === "left" ? "marquee-track-left" : "marquee-track-right"
         )}
       >
@@ -88,6 +108,7 @@ function MarqueeRow({
 
 export function ReviewList({
   variant = "cards",
+  tone = "cream",
   title,
   support,
   emptyMessage = "Reseñas por confirmar.",
@@ -100,7 +121,9 @@ export function ReviewList({
   const rowB = items.slice(mid)
 
   return (
-    <section className="overflow-x-hidden bg-cream py-14 lg:py-20">
+    <section
+      className={cn("overflow-x-hidden py-14 lg:py-20", toneClass[tone])}
+    >
       <div className="mx-auto max-w-7xl px-5 lg:px-12">
         <div className="flex flex-col items-center gap-3 lg:items-start">
           {showGoogleBadge ? <GoogleRatingBadge /> : null}
@@ -120,7 +143,7 @@ export function ReviewList({
               <div className="relative aspect-[4/3] w-full md:aspect-[3/2]">
                 <iframe
                   src={video.src}
-                  title={video.title ?? "Video de la escuela"}
+                  title={video.title ?? "Video"}
                   className="absolute inset-0 size-full"
                   allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                   allowFullScreen
@@ -131,7 +154,7 @@ export function ReviewList({
               <div className="flex aspect-[4/3] w-full items-center justify-center bg-secondary px-6 text-center md:aspect-[3/2]">
                 <p className="max-w-md font-ui text-sm text-cream/75">
                   {video.placeholder ??
-                    "Pronto compartiremos un video de cómo se vive la escuela."}
+                    "Pronto compartiremos un video de esta experiencia."}
                 </p>
               </div>
             )}

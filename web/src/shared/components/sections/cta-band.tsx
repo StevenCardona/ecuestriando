@@ -11,6 +11,8 @@ type CtaBandProps = {
     label: string
     href: string
     external?: boolean
+    /** Prefills WhatsApp when CTA is external */
+    message?: string
   }
 }
 
@@ -28,6 +30,7 @@ export function CtaBand({ headline, support, cta }: CtaBandProps) {
           <WhatsAppCta
             size="lg"
             label={cta.label}
+            message={cta.message}
             showArrow
             className="mt-8"
           />
