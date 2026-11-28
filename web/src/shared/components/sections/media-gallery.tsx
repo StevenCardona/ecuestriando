@@ -57,7 +57,7 @@ export function MediaGallery({
   const [featured, ...rest] = items
 
   return (
-    <section className="py-14 lg:py-20">
+    <section className="pt-8 pb-14 lg:pt-12 lg:pb-20">
       <div className="mx-auto max-w-7xl px-5 lg:px-12">
         {title ? (
           <h2 className="text-center font-display text-3xl font-bold text-secondary lg:text-left lg:text-4xl">

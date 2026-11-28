@@ -1,7 +1,7 @@
 import Link from "next/link"
 import { ArrowRight } from "lucide-react"
 import { buttonVariants } from "@/shared/components/ui/button"
-import { WhatsAppIcon } from "@/shared/components/brand-icons/whatsapp-icon"
+import { WhatsAppCta } from "@/shared/components/whatsapp-cta"
 import { cn } from "@/shared/lib/utils"
 
 type PricingPlan = {
@@ -89,16 +89,12 @@ export function PricingCards({
             </p>
           </div>
           {cta.external ? (
-            <a
-              href={cta.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={cn(buttonVariants({ size: "lg" }), "w-full lg:w-auto")}
-            >
-              <WhatsAppIcon className="size-4" />
-              {cta.label}
-              <ArrowRight />
-            </a>
+            <WhatsAppCta
+              size="lg"
+              label={cta.label}
+              showArrow
+              className="w-full lg:w-auto"
+            />
           ) : (
             <Link
               href={cta.href}

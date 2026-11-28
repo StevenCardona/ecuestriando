@@ -13,8 +13,9 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "@/shared/components/ui/sheet"
-import { WhatsAppIcon } from "@/shared/components/brand-icons/whatsapp-icon"
-import { getWhatsAppUrl, navItems } from "@/shared/config/site"
+import { SocialLinks } from "@/shared/components/social-links"
+import { WhatsAppCta } from "@/shared/components/whatsapp-cta"
+import { navItems } from "@/shared/config/site"
 import { cn } from "@/shared/lib/utils"
 
 function isActivePath(pathname: string, href: string) {
@@ -29,7 +30,7 @@ export function Header() {
   return (
     <header className="sticky top-0 z-50 border-b border-border/60 bg-cream/95 shadow-[var(--shadow-chrome)] backdrop-blur">
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-3 lg:px-12">
-        <BrandLockup />
+        <BrandLockup showSlogan />
 
         <nav
           className="hidden items-center gap-1 lg:flex"
@@ -56,20 +57,17 @@ export function Header() {
         </nav>
 
         <div className="flex items-center gap-2">
-          <a
-            href={getWhatsAppUrl()}
-            target="_blank"
-            rel="noopener noreferrer"
-            className={cn(buttonVariants(), "hidden sm:inline-flex")}
-          >
-            <WhatsAppIcon className="size-4" />
-            Agenda tu clase
-          </a>
+          <WhatsAppCta compactOnNarrow className="hidden md:inline-flex" />
+          <SocialLinks
+            variant="icon"
+            className="hidden sm:flex"
+            linkClassName="size-10"
+          />
 
           <Sheet open={open} onOpenChange={setOpen}>
             <SheetTrigger
               className={cn(
-                buttonVariants({ variant: "outline", size: "icon" }),
+                buttonVariants({ variant: "default", size: "icon" }),
                 "lg:hidden"
               )}
               aria-label="Abrir menú"
@@ -101,17 +99,15 @@ export function Header() {
                   )
                 })}
               </nav>
-              <div className="mt-6">
-                <a
-                  href={getWhatsAppUrl()}
-                  target="_blank"
-                  rel="noopener noreferrer"
+              <div className="mt-6 flex flex-col gap-3">
+                <WhatsAppCta
+                  className="w-full"
                   onClick={() => setOpen(false)}
-                  className={cn(buttonVariants(), "w-full")}
-                >
-                  <WhatsAppIcon className="size-4" />
-                  Agenda tu clase
-                </a>
+                />
+                <SocialLinks
+                  variant="button"
+                  className="flex w-full flex-col"
+                />
               </div>
             </SheetContent>
           </Sheet>

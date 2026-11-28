@@ -20,7 +20,6 @@ export function HomePage() {
         title={hero.title}
         support={hero.support}
         primaryCta={hero.primaryCta}
-        secondaryCta={hero.secondaryCta}
         image={hero.image}
         badges={hero.badges}
       />

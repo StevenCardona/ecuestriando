@@ -12,6 +12,7 @@ const buttonVariants = cva(
           "border-primary bg-transparent text-primary hover:bg-primary/10",
         secondary:
           "border-primary bg-card text-primary hover:bg-peach/70",
+        whatsapp: "bg-[#25D366] text-white hover:bg-[#1ebe57]",
         ghost: "hover:bg-muted hover:text-foreground",
         destructive:
           "bg-destructive/10 text-destructive hover:bg-destructive/20",

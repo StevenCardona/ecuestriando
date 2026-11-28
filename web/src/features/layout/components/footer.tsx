@@ -1,5 +1,6 @@
 ﻿import Link from "next/link"
 import { BrandLockup } from "@/features/layout/components/brand-lockup"
+import { SocialLinks } from "@/shared/components/social-links"
 import { navItems, siteConfig } from "@/shared/config/site"
 
 export function Footer() {
@@ -55,6 +56,14 @@ export function Footer() {
               </a>
             </li>
           </ul>
+
+          <h2 className="mt-6 font-ui text-sm font-bold tracking-wide uppercase">
+            Redes
+          </h2>
+          <SocialLinks
+            variant="text"
+            className="mt-4 flex-col items-start gap-2"
+          />
         </div>
       </div>
       <div className="border-t border-white/10">

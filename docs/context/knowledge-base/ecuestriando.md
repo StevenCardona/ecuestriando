@@ -40,7 +40,7 @@ Fuente única de producto: qué es, qué hacen, datos de contacto, programas, ta
 | Avales | Fedequinas · Asdeoccidente |
 | Teléfono / WhatsApp | 322 952 2069 |
 | Correo | Ecuestriando@gmail.com |
-| Redes sociales | `[por confirmar]` |
+| Redes sociales | Instagram: https://www.instagram.com/club_ecuestriando/?hl=es-la · TikTok: https://www.tiktok.com/@ecuestriando |
 | Embed mapa / video cómo llegar | `[por confirmar]` |
 
 ---

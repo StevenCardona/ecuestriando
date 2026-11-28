@@ -1,9 +1,8 @@
 ﻿import Image from "next/image"
 import { Mail, MapPin, Phone } from "lucide-react"
-import { buttonVariants } from "@/shared/components/ui/button"
-import { WhatsAppIcon } from "@/shared/components/brand-icons/whatsapp-icon"
-import { getWhatsAppUrl, siteConfig } from "@/shared/config/site"
-import { cn } from "@/shared/lib/utils"
+import { SocialLinks } from "@/shared/components/social-links"
+import { WhatsAppCta } from "@/shared/components/whatsapp-cta"
+import { siteConfig } from "@/shared/config/site"
 
 export function ContactLocation() {
   return (
@@ -15,7 +14,7 @@ export function ContactLocation() {
         className="object-cover"
         sizes="100vw"
       />
-      <div className="absolute inset-0 bg-gradient-to-r from-secondary/92 via-secondary/80 to-secondary/55" />
+      <div className="absolute inset-0 bg-gradient-to-r from-secondary/95 via-secondary/88 to-secondary/65" />
 
       <div className="relative mx-auto grid max-w-7xl gap-10 px-5 py-16 lg:grid-cols-2 lg:items-center lg:px-12 lg:py-20">
         <div className="text-center lg:text-left">
@@ -55,16 +54,16 @@ export function ContactLocation() {
             </li>
           </ul>
 
-          <div className="mt-8 flex justify-center lg:justify-start">
-            <a
-              href={getWhatsAppUrl()}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={cn(buttonVariants({ size: "lg" }))}
-            >
-              <WhatsAppIcon className="size-4" />
-              Agenda tu clase
-            </a>
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-start">
+            <WhatsAppCta size="lg" className="w-full sm:w-auto" />
+            <SocialLinks
+              variant="icon"
+              className="hidden sm:flex"
+            />
+            <SocialLinks
+              variant="button"
+              className="flex w-full flex-col sm:hidden"
+            />
           </div>
         </div>
 

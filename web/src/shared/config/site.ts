@@ -10,6 +10,10 @@ export const siteConfig = {
   phoneE164: "573229522069",
   email: "Ecuestriando@gmail.com",
   address: "km 1 vía a Pradera, Palmira, Valle del Cauca",
+  socials: {
+    instagram: "https://www.instagram.com/club_ecuestriando/?hl=es-la",
+    tiktok: "https://www.tiktok.com/@ecuestriando",
+  },
   mapEmbedUrl:
     "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3982.2986298044393!2d-76.2781691250274!3d3.5182709964560384!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8e3a05e303f6409f%3A0x9f86c74eb236cfb8!2sClub%20Ecuestriando!5e0!3m2!1ses!2sco!4v1795882900745!5m2!1ses!2sco",
   whatsappMessage:

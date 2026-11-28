@@ -11,12 +11,7 @@ export const homeContent = {
     support:
       "Escuela y club ecuestre en Palmira. Formamos, acompañamos y cuidamos el vínculo entre personas y caballos.",
     primaryCta: {
-      label: "Agenda tu clase",
-      href: getWhatsAppUrl(),
-      external: true,
-    },
-    secondaryCta: {
-      label: "Conocer la escuela",
+      label: "Conoce nuestra escuela",
       href: "/school",
       external: false,
     },
@@ -28,35 +23,34 @@ export const homeContent = {
       {
         src: "/images/fedeequinas.png",
         alt: "Fedequinas",
-        widthClassName: "w-24 sm:w-28",
       },
       {
-        src: "/images/asdeoccidente.png",
-        alt: "Asdeoccidente — Fomento equino del Valle",
-        widthClassName: "w-44 sm:w-52",
+        src: "/images/asdeoccidente.jpg",
+        alt: "Asdeoccidente",
+        label: "ASDEOCCIDENTE",
       },
     ],
   },
   quickLinks: [
     {
-      label: "Escuela de Chalanería",
+      lines: ["Escuela", "Chalanería"] as const,
       href: "/school",
       icon: "horse" as const,
     },
     {
-      label: "Equinoterapia",
+      lines: ["Conoce", "equinoterapia"] as const,
       href: "/equinotherapy",
       icon: "heart" as const,
     },
     {
-      label: "Monta recreativa",
+      lines: ["Monta", "recreativa"] as const,
       href: getWhatsAppUrl(
         "Hola Ecuestriando, me interesa monta recreativa."
       ),
       icon: "trees" as const,
     },
     {
-      label: "Eventos",
+      lines: ["Conoce", "los eventos"] as const,
       href: "/events",
       icon: "calendar" as const,
     },

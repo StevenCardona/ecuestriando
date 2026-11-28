@@ -66,7 +66,7 @@ export function ClassSession({
     <section className="bg-cream py-14 lg:py-20">
       <div className="mx-auto max-w-7xl px-5 lg:px-12">
         <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-14">
-          <div className="text-center lg:text-left">
+          <div className="text-left">
             <p className="font-ui text-xs font-bold tracking-[0.14em] text-primary uppercase">
               {eyebrow}
             </p>
