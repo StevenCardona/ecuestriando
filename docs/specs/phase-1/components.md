@@ -1,0 +1,300 @@
+# Catálogo de secciones — fase 1
+
+Piezas reutilizables del sitio. Cada spec de página elige **orden**, **variante** y **contenido**. No se inventan estilos fuera de este catálogo ni de [`DESIGN.md`](../../design/DESIGN.md).
+
+**Alineación por defecto (hero y títulos de sección):** centrado en mobile · izquierda desde `lg` (`text-center lg:text-left`).
+
+**Shell (no es “sección de página”):** Header · ContactLocation · Footer — ver [`00-foundation.md`](00-foundation.md).
+
+---
+
+## PageHero
+
+Banner a sangre (LCP). Una imagen de fondo con overlay legible; copy encima.
+
+**Código:** `@/shared/components/sections` → `PageHero`
+
+| Campo | Notas |
+| --- | --- |
+| `badges` (opcional) | `{ src, alt, label }[]` — logos + nombre (ej. Fedequinas, Asdeoccidente) |
+| `h1` / `title` | Un solo H1 de la página |
+| Apoyo | 1–2 frases Inter |
+| CTA primario | Button Primary (WhatsApp o ruta) |
+| CTA secundario (opcional) | Button Secondary o text link |
+| `image` | `priority` en `full` |
+
+**Variantes:** `full` · `compact`
+
+**Alineación:** `text-center lg:text-left`.
+
+---
+
+## PillarMoments
+
+Banda emocional de los tres pilares: **Educación · Conexión · Bienestar**. Uso en páginas internas (p. ej. Nosotros); **no** en Home tras alineación al design system.
+
+---
+
+## QuickLinksStrip
+
+Franja bajo el PageHero (design system). Accesos rápidos con icono línea + label.
+
+| Campo | Notas |
+| --- | --- |
+| Ítems | 3–4 links (label + href + icono Lucide) |
+| Fondo | Cream / peach; divisores sutiles |
+| Layout | Fila en desktop; wrap / 2×2 en mobile |
+
+**Variante:** `default`.
+
+---
+
+## StatsBand
+
+Banda oscura (`#1B1B1B`). Cards compactas: icono + label en una fila; cifra animada debajo.
+
+**Código:** `StatsBand` en `@/shared/components/sections`
+
+| Campo | Notas |
+| --- | --- |
+| Ítems | `{ value, label, icon, suffix? }` — contador al entrar en viewport |
+| Título (opcional) | Playfair |
+
+**Variante:** `dark`. Logos de aval van en `PageHero.badges`, no aquí.
+
+---
+
+## MediaGallery
+
+Galería fotográfica con ratios fijos (sin CLS). Gradiente inferior + `title` / `caption` por ítem.
+
+**Código:** `MediaGallery` en `@/shared/components/sections`
+
+**Variantes**
+
+| Id | Layout |
+| --- | --- |
+| `featured` | Una imagen grande + grilla de apoyo (Home) |
+| `grid` | Grilla uniforme 2×2 / 3 columnas |
+| `strip` | Tira horizontal / scroll suave en mobile |
+
+Lazy load. Hover de zoom suave solo si la card es interactiva; si no, estáticas.
+
+---
+
+## EditorialSplit
+
+Presentación narrativa (no lista básica). Patrón editorial del design system.
+
+| Campo | Notas |
+| --- | --- |
+| Media | Foto grande (persona–caballo / sede) |
+| Panel | Fondo cream/blanco; cita slogan o headline; cuerpo; CTA opcional |
+| Pulsos (opcional) | 2–3 frases cortas numeradas o con label (llegar · vincularse · transformar) |
+
+**Variantes**
+
+| Id | Layout |
+| --- | --- |
+| `overlay` | Desktop: panel superpuesto sobre la foto. Mobile: foto arriba, panel debajo (sin solape apretado) |
+| `side` | Dos columnas clásicas (media | copy), sin overlay |
+| `dark` | Banda secondary con copy claro (uso puntual Nosotros / cierre) |
+
+Reutilizable en Home, Escuela (método Lupe), Nosotros, Equinoterapia.
+
+---
+
+## ProgramGrid / ProgramCard
+
+Grilla de programas / accesos.
+
+**ProgramCard**
+
+| Campo | Notas |
+| --- | --- |
+| Imagen | Foto preferida a icono solo |
+| Título | Montserrat / Playfair según jerarquía de card del DS |
+| Descripción | Una línea |
+| Link | “Saber más” → ruta o ancla |
+
+**ProgramGrid**
+
+| Variante | Notas |
+| --- | --- |
+| `overlay` | Cards altas con foto a sangre + título sobre gradiente (Home / DS “servicios”) |
+| `cards-4` | Hasta 4 cards clásicas (foto + texto debajo) |
+| `cards-3` | Tres programas cortos |
+| `list` | Lista más densa (Escuela: estimulación / edad de oro / monta) |
+
+**Rutas de producto (fase 1)**
+
+| Programa | Destino |
+| --- | --- |
+| Chalanería / caballo de paso | `/school` |
+| Equinoterapia | `/equinotherapy` |
+| Estimulación adecuada ecuestre | `/school#estimulacion` (ancla) |
+| Edad de oro | `/school#edad-de-oro` |
+| Monta recreativa | `/school#monta-recreativa` |
+| Eventos | `/events` |
+
+---
+
+## ReviewList
+
+Prueba social (estructura tipo Google / reseñas reales).
+
+| Campo | Notas |
+| --- | --- |
+| Título | Ej. “Lo que dicen de nosotros” |
+| Ítems | Cita · nombre · origen (Google / etc.) · foto opcional · rating solo si es real |
+
+**Estado sin datos:** **omitir** la sección en la página (no mostrar mensaje vacío ni inventar reseñas).
+
+**Variante:** `cards` (carrusel o grilla de 2–3).
+
+---
+
+## FaqList
+
+Acordeón de preguntas frecuentes.
+
+| Campo | Notas |
+| --- | --- |
+| Título | Sección |
+| Ítems | Pregunta + respuesta (solo hechos KB) |
+
+Mismas clases en todas las páginas; cambia el set de Q&A.
+
+**Variante:** `accordion` (única).
+
+---
+
+## PricingCards
+
+Planes de mensualidad + nota de matrícula (Escuela / caballo de paso).
+
+| Plan (label) | Clases | Valor |
+| --- | --- | --- |
+| 1 clase por semana | 4 al mes | $230.000 COP |
+| 2 clases por semana | 8 al mes | $420.000 COP |
+| 3 clases por semana | 12 al mes | $600.000 COP |
+
+**Matrícula (bloque aparte o nota bajo cards):** $150.000 COP pago único anual — incluye póliza de seguro, materiales de trabajo y buzo del uniforme.
+
+**Variante:** `three-up` (+ matrícula debajo). CTA por card o global → WhatsApp “Agenda tu clase”.
+
+No inventar otros precios.
+
+---
+
+## InfoFacts
+
+Franja o lista de hechos cortos (horario, duración, público, política).
+
+| Campo | Notas |
+| --- | --- |
+| Ítems | Label + valor (solo KB) |
+| Uso | Escuela (55 min, martes–sábado, etc.); Home fact strip puede vivir dentro de PageHero |
+
+**Variante:** `row` (icono + texto) · `stacked`.
+
+---
+
+## EventList / EventCard
+
+**EventCard:** fecha badge · imagen · título · ubicación · “Ver detalles” → `/events/[slug]`.
+
+**EventList:** grilla/lista de cards.
+
+**Sin eventos confirmados en KB:** estado vacío — *“Próximos eventos por confirmar”*. No publicar ejemplos del design system (cabalgata navideña, etc.) como hechos.
+
+**Variantes:** `grid` · `detail` (página `[slug]`).
+
+---
+
+## CtaBand
+
+Banda de cierre antes de ContactLocation.
+
+| Campo | Notas |
+| --- | --- |
+| Fondo | Secondary `#1B1B1B` |
+| Headline | Playfair claro |
+| CTA | Primary o Secondary según contraste |
+| Media opcional | Solo si hay URL de video real; no fingir play |
+
+**Variante:** `dark` (default).
+
+---
+
+## ContactChannels
+
+Solo página Contacto (body). Canales y qué escribir; **no** duplica mapa.
+
+| Campo | Notas |
+| --- | --- |
+| Teléfono / WhatsApp | 322 952 2069 |
+| Correo | Ecuestriando@gmail.com |
+| Dirección | km 1 vía a Pradera, Palmira, Valle del Cauca |
+| Copy de ayuda | Qué pasa al escribir / agendar |
+
+Canales + WhatsApp + Maps → **ContactLocation** del shell (sin formulario mailto).
+
+---
+
+## AvalesStrip (opcional)
+
+Mención de avales Fedequinas · Asdeoccidente (texto o logos cuando existan assets).
+
+Usable en Nosotros o bajo EditorialSplit. Logos oficiales `[por confirmar]`.
+
+---
+
+## TeamGrid (opcional)
+
+Grid de personas (foto, nombre, rol).
+
+**Hasta bios confirmadas:** ocultar la sección completa o placeholder “Equipo por confirmar”. No inventar nombres.
+
+---
+
+## Import
+
+```ts
+import {
+  PageHero,
+  QuickLinksStrip,
+  MediaGallery,
+  StatsBand,
+  ProgramGrid,
+  FaqList,
+  EditorialSplit,
+  PillarMoments,
+  ReviewList,
+} from "@/shared/components/sections"
+```
+
+Todas las secciones del catálogo son **dumb** (solo props). El smart layer vive en `features/<page>/`.
+
+## Mapa rápido: qué usa cada página
+
+| Componente | Home | School | Equino | About | Contact | Events |
+| --- | --- | --- | --- | --- | --- | --- |
+| PageHero | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| QuickLinksStrip | ✓ | opcional | | | | |
+| StatsBand | ✓ | | | opcional | | |
+| PillarMoments | | | | ✓ | | |
+| MediaGallery | ✓ featured | ✓ | ✓ | ✓ | | |
+| EditorialSplit | | ✓ | ✓ | ✓ | | |
+| ProgramGrid | ✓ overlay | ✓ list | | | | |
+| ReviewList | omitir sin datos | | | | | |
+| FaqList | ✓ | ✓ | ✓ | | opcional | |
+| PricingCards | | ✓ | | | | |
+| InfoFacts | | ✓ | | | | |
+| EventList | | | | | | ✓ |
+| CtaBand | | ✓ | ✓ | | | ✓ |
+| ContactChannels | | | | | ✓ | |
+| ContactLocation (shell) | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| TeamGrid | | | | ✓* | | |
+
+\* Solo si hay datos; si no, omitir.

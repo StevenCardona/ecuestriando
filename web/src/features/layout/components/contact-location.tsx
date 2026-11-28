@@ -1,0 +1,84 @@
+﻿import Image from "next/image"
+import { Mail, MapPin, Phone } from "lucide-react"
+import { buttonVariants } from "@/shared/components/ui/button"
+import { WhatsAppIcon } from "@/shared/components/brand-icons/whatsapp-icon"
+import { getWhatsAppUrl, siteConfig } from "@/shared/config/site"
+import { cn } from "@/shared/lib/utils"
+
+export function ContactLocation() {
+  return (
+    <section className="relative isolate overflow-hidden">
+      <Image
+        src="/images/socios.webp"
+        alt=""
+        fill
+        className="object-cover"
+        sizes="100vw"
+      />
+      <div className="absolute inset-0 bg-gradient-to-r from-secondary/92 via-secondary/80 to-secondary/55" />
+
+      <div className="relative mx-auto grid max-w-7xl gap-10 px-5 py-16 lg:grid-cols-2 lg:items-center lg:px-12 lg:py-20">
+        <div className="text-center lg:text-left">
+          <p className="font-ui text-xs font-bold tracking-[0.12em] text-primary uppercase">
+            Contáctanos
+          </p>
+          <h2 className="mt-3 font-display text-4xl font-bold text-cream md:text-5xl">
+            Encuéntranos
+          </h2>
+          <p className="mt-4 text-cream/90">
+            Estamos en Palmira para resolver tus dudas, agendar clases o
+            contarte más sobre nuestros programas.
+          </p>
+
+          <ul className="mt-8 flex flex-col gap-4 text-left text-cream">
+            <li className="flex items-start gap-3">
+              <Phone className="mt-0.5 size-5 shrink-0 text-primary" aria-hidden />
+              <a
+                href={`tel:+${siteConfig.phoneE164}`}
+                className="font-ui text-sm font-semibold hover:text-primary"
+              >
+                {siteConfig.phoneDisplay}
+              </a>
+            </li>
+            <li className="flex items-start gap-3">
+              <Mail className="mt-0.5 size-5 shrink-0 text-primary" aria-hidden />
+              <a
+                href={`mailto:${siteConfig.email}`}
+                className="font-ui text-sm font-semibold hover:text-primary"
+              >
+                {siteConfig.email}
+              </a>
+            </li>
+            <li className="flex items-start gap-3">
+              <MapPin className="mt-0.5 size-5 shrink-0 text-primary" aria-hidden />
+              <span className="text-sm">{siteConfig.address}</span>
+            </li>
+          </ul>
+
+          <div className="mt-8 flex justify-center lg:justify-start">
+            <a
+              href={getWhatsAppUrl()}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={cn(buttonVariants({ size: "lg" }))}
+            >
+              <WhatsAppIcon className="size-4" />
+              Agenda tu clase
+            </a>
+          </div>
+        </div>
+
+        <div className="overflow-hidden rounded-2xl border border-cream/20 bg-cream/10 shadow-[var(--shadow-chrome)]">
+          <iframe
+            title="Ubicación Club Ecuestriando"
+            src={siteConfig.mapEmbedUrl}
+            className="aspect-[4/3] w-full border-0 lg:aspect-[16/11]"
+            loading="lazy"
+            referrerPolicy="no-referrer-when-downgrade"
+            allowFullScreen
+          />
+        </div>
+      </div>
+    </section>
+  )
+}
