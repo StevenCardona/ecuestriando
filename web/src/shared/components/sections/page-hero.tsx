@@ -1,4 +1,5 @@
-﻿import Image from "next/image"
+﻿import type { ReactNode } from "react"
+import Image from "next/image"
 import Link from "next/link"
 import { ArrowRight } from "lucide-react"
 import { buttonVariants } from "@/shared/components/ui/button"
@@ -26,6 +27,8 @@ type PageHeroProps = {
   secondaryCta?: Cta
   image: { src: string; alt: string }
   badges?: readonly Badge[]
+  eyebrow?: string
+  ratingBadge?: ReactNode
 }
 
 export function PageHero({
@@ -36,6 +39,8 @@ export function PageHero({
   secondaryCta,
   image,
   badges,
+  eyebrow,
+  ratingBadge,
 }: PageHeroProps) {
   const minHeight =
     variant === "full" ? "min-h-[78vh] lg:min-h-[72vh]" : "min-h-[48vh]"
@@ -50,12 +55,21 @@ export function PageHero({
         className="object-cover"
         sizes="100vw"
       />
-      <div className="absolute inset-0 bg-gradient-to-r from-secondary/80 via-secondary/55 to-secondary/25" />
-      <div className="absolute inset-0 bg-gradient-to-t from-secondary/70 via-transparent to-transparent" />
+      <div className="absolute inset-0 bg-gradient-to-r from-secondary/90 via-secondary/55 to-secondary/15" />
+      <div className="absolute inset-0 bg-gradient-to-t from-secondary/60 via-transparent to-transparent" />
 
       <div className="relative mx-auto flex max-w-7xl flex-col justify-end px-5 pb-16 pt-28 text-center lg:justify-center lg:px-12 lg:pb-24 lg:pt-32 lg:text-left">
+        {ratingBadge ? (
+          <div className="flex justify-center lg:justify-start">{ratingBadge}</div>
+        ) : null}
+
         {badges?.length ? (
-          <div className="flex flex-wrap items-center justify-center gap-3 lg:justify-start">
+          <div
+            className={cn(
+              "flex flex-wrap items-center justify-center gap-3 lg:justify-start",
+              ratingBadge ? "mt-4" : null
+            )}
+          >
             {badges.map((badge) => (
               <div
                 key={badge.src}
@@ -75,10 +89,28 @@ export function PageHero({
             ))}
           </div>
         ) : null}
-        <h1 className="mt-4 max-w-3xl font-display text-4xl font-bold leading-tight text-cream md:text-5xl lg:text-6xl">
+
+        {eyebrow ? (
+          <p
+            className={cn(
+              "font-ui text-xs font-bold tracking-[0.14em] text-primary uppercase",
+              ratingBadge || badges?.length ? "mt-4" : null
+            )}
+          >
+            {eyebrow}
+          </p>
+        ) : null}
+
+        <h1
+          className={cn(
+            "max-w-4xl font-display text-4xl font-bold leading-[1.1] text-cream md:text-5xl lg:max-w-5xl lg:text-6xl xl:text-7xl",
+            eyebrow || ratingBadge || badges?.length ? "mt-3" : "mt-0",
+            !eyebrow && (ratingBadge || badges?.length) ? "mt-4" : null
+          )}
+        >
           {title}
         </h1>
-        <p className="mt-4 max-w-xl text-base text-cream/90 md:text-lg">
+        <p className="mt-5 max-w-2xl text-base leading-relaxed text-cream/95 md:text-lg lg:max-w-3xl lg:text-xl">
           {support}
         </p>
         <div className="mt-8 flex flex-col items-center gap-3 sm:flex-row lg:items-start">

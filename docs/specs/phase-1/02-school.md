@@ -4,13 +4,13 @@
 **Depende de:** [`01-home.md`](01-home.md) (foundation + home gate)  
 **Gate:** camino claro a agendar clase; tarifas exactas de KB; sin precios inventados; mobile-first.
 
-**Anclas:** `#estimulacion` · `#edad-de-oro` · `#monta-recreativa`
+**Ancla:** `#tarifas`
 
 ---
 
 ## Objetivo
 
-Página principal de **chalanería / equitación en caballo de paso** (método Lupe, tarifas, horarios, política). Resumen honesto de Estimulación, Edad de oro y Monta recreativa (aún sin página propia) + enlace a Equinoterapia.
+Página principal de **chalanería / equitación en caballo de paso**. Claridad total para decidir; el único paso pendiente debe ser WhatsApp. Sin enlaces a otros programas desde esta página.
 
 ---
 
@@ -27,159 +27,68 @@ Página principal de **chalanería / equitación en caballo de paso** (método L
 
 ## Orden de secciones
 
-1. PageHero (`full`)
-2. EditorialSplit (`side` o `overlay`) — método Lupe
-3. InfoFacts — datos de clase
-4. PricingCards
-5. InfoFacts / bloque texto — política de ausencias
-6. ProgramGrid (`list` o `cards-3`) — otros programas + link Equinoterapia
-7. MediaGallery (`grid` o `strip`)
-8. FaqList
-9. CtaBand (`dark`)
-10. *(shell)* ContactLocation
-11. *(shell)* Footer
+1. PageHero (`full`) — GoogleRatingBadge mockup + 1 CTA
+2. ClassSession — método Lupe + hechos en lista + temas (cards) + 1 foto
+3. MediaGallery (`featured`) — La vida en Ecuestriando
+4. ProgramGrid (`overlay`, `hideCta`) — Nuestros caballos
+5. ReviewList (`marquee`) — reseñas + video placeholder
+6. ProgramGrid (`overlay`, `hideCta`) — Nuestros profesores
+7. PricingCards — `#tarifas`
+8. FaqList — incluye ausencias
+9. *(shell)* ContactLocation
+10. *(shell)* Footer
+
+**Fuera de Escuela:** CtaBand · “Más experiencias” · ceja naranja · sección Ausencias · copy Occidente.
 
 ---
 
 ## 1. PageHero — `full`
 
-**Alineación:** centro mobile / izquierda desktop
-
 | Campo | Contenido |
 | --- | --- |
-| Ceja | Escuela · Caballo de paso |
+| `ratingBadge` | GoogleRatingBadge: **4,6** · 5 estrellas · **67 opiniones** |
 | `h1` | Escuela de Chalanería y caballo de paso |
 | Apoyo | Equitación del caballo criollo de paso para niños, jóvenes y adultos. Formamos con el método Lupe y un equipo multidisciplinario. |
-| CTA primario | **Agenda tu clase** → WhatsApp `322 952 2069` |
-| CTA secundario | **Ver tarifas** → `#tarifas` (ancla a PricingCards) |
-| Fact strip | Clases de 55 minutos · Martes a sábado |
-| Imagen | Clase / caballo de paso — `[por confirmar]` |
+| CTA | **Agenda tu clase** → WhatsApp |
+| Sin | eyebrow · badges Fedequinas/Asdeoccidente · CTA secundario |
 
 ---
 
-## 2. EditorialSplit — método Lupe
-
-**Variante recomendada:** `side` (o `overlay` si se busca el mismo ritmo visual que Home)
+## 2. ClassSession
 
 | Campo | Contenido |
 | --- | --- |
-| Ceja / label | Metodología |
-| Headline | Método Lupe |
-| Cuerpo | En Ecuestriando enseñamos equitación en caballo de paso con la metodología **método Lupe**, con la que forman campeones en esta modalidad. Un grupo de profesionales multidisciplinario acompaña el proceso deportivo. |
-| CTA opcional | **Agenda tu clase** → WhatsApp |
-| Imagen | Entrenamiento / instructor — `[por confirmar]`; nombres de instructores `[por confirmar]` — no inventar bios |
+| Ceja | Cómo es la clase |
+| Headline | Método Lupe en cada sesión |
+| Cuerpo | Método Lupe + equipo multidisciplinario (KB) |
+| Hechos | Público · 55 min · Martes–sábado · Horario a convenir · Avales |
+| Foto | Una sola |
 
 ---
 
-## 3. InfoFacts — datos de clase
+## 3–6. Galería, caballos, reseñas, profesores
 
-**Título:** Cómo son las clases
-
-| Label | Valor |
-| --- | --- |
-| Público | Niños, jóvenes y adultos |
-| Duración | 55 minutos por clase |
-| Días | Martes a sábado |
-| Horario | Día y hora a convenir entre las partes |
-| Avales | Fedequinas · Asdeoccidente |
+- MediaGallery `featured` — fotos existentes.
+- Caballos / profesores — cards overlay informativas (maqueta: nombres/bios provisional); **sin** “Saber más”.
+- ReviewList — reseñas de maqueta + video placeholder + badge Google.
 
 ---
 
-## 4. PricingCards — id ancla `tarifas`
+## 7. PricingCards — `#tarifas`
 
-**Título:** Mensualidades  
-**Apoyo:** Valores en pesos colombianos (COP).
-
-| Plan | Clases | Valor |
-| --- | --- | --- |
-| 1 clase por semana | 4 al mes | $230.000 COP |
-| 2 clases por semana | 8 al mes | $420.000 COP |
-| 3 clases por semana | 12 al mes | $600.000 COP |
-
-**Matrícula (bajo las cards):**
-
-- Título: Matrícula anual  
-- Valor: **$150.000 COP** (pago único anual)  
-- Incluye: póliza de seguro, materiales de trabajo y buzo del uniforme.
-
-CTA bajo bloque o por card: **Agenda tu clase** → WhatsApp.
-
-Primera clase gratuita / oferta de prueba: `[por confirmar]` — no mostrar hasta confirmar.
-
----
-
-## 5. Política de ausencias
-
-Usar InfoFacts `stacked` o párrafo bajo pricing (mismas tipografías; no un estilo nuevo).
-
-| Campo | Contenido |
-| --- | --- |
-| Título | Ausencias |
-| Texto | La clase a la que no se pueda asistir será **reprogramada en el mismo mes** siempre que se cancele con tiempo. Si no dan aviso, se da la clase por vista. |
-
----
-
-## 6. ProgramGrid — otros programas
-
-**Título:** Más experiencias en Ecuestriando  
-**Apoyo:** Además de la escuela de caballo de paso.
-
-| Id ancla | Card | Descripción | Link |
-| --- | --- | --- | --- |
-| `estimulacion` | Estimulación adecuada ecuestre | Actividades para el desarrollo temprano y sensorial. | (ancla propia; detalle ampliado `[por confirmar]`) · o WhatsApp |
-| `edad-de-oro` | Edad de oro | Programa orientado al adulto mayor. | idem |
-| `monta-recreativa` | Monta recreativa | Paseos y experiencias recreativas al aire libre. | idem |
-| — | Equinoterapia | Terapia asistida con caballos. | `/equinotherapy` · Saber más |
-
-Detalle de tarifas/metodología de estimulación, edad de oro y monta: `[por confirmar]` — copy corto solo con definición KB.
-
----
-
-## 7. MediaGallery
-
-| Campo | Contenido |
-| --- | --- |
-| Título | En la pista y en la sede |
-| Variante | `grid` o `strip` |
-| Ítems | 3–6 fotos de clases — `[por confirmar]` |
+Planes KB ($230k / $420k / $600k) + matrícula $150k. Plan 2 clases destacado visualmente.
 
 ---
 
 ## 8. FaqList
 
-**Título:** Preguntas sobre la escuela
-
-| # | Pregunta | Respuesta |
-| --- | --- | --- |
-| 1 | ¿Cuánto cuesta la mensualidad? | Desde $230.000 COP (1 clase por semana / 4 al mes) hasta $600.000 COP (3 clases por semana / 12 al mes). También está el plan de 2 clases por semana a $420.000 COP. |
-| 2 | ¿Qué incluye la matrícula? | $150.000 COP anuales: póliza de seguro, materiales de trabajo y buzo del uniforme. |
-| 3 | ¿Cuánto dura cada clase? | 55 minutos. |
-| 4 | ¿Puedo recuperar una clase si falto? | Sí, si cancelas con tiempo: se reprograma en el mismo mes. Sin aviso, la clase se da por vista. |
-| 5 | ¿Hay edad mínima o cupos? | Cupos, niveles y edad mínima exacta: por confirmar. Escríbenos por WhatsApp al 322 952 2069. |
-
----
-
-## 9. CtaBand — `dark`
-
-| Campo | Contenido |
-| --- | --- |
-| Headline | Empieza tu camino en el caballo de paso |
-| Apoyo | Agenda tu clase y te orientamos en horarios y plan. |
-| CTA | **Agenda tu clase** → WhatsApp |
-| Video | No — salvo URL confirmada |
-
----
-
-## Shell
-
-ContactLocation + Footer (datos KB).
+Incluye mensualidad, matrícula, duración, días, **ausencias** (reprogramación mismo mes), cupos → WhatsApp.
 
 ---
 
 ## Criterios de aceptación
 
-- [ ] Tarifas y matrícula idénticas a la KB
-- [ ] Método Lupe visible sin inventar nombres de instructores
-- [ ] Anclas `#estimulacion`, `#edad-de-oro`, `#monta-recreativa` funcionan desde Home
-- [ ] CTA WhatsApp claro en hero y CtaBand
-- [ ] Solo componentes del catálogo
+- [ ] Orden: Hero → ClassSession → Gallery → Caballos → Reseñas → Profesores → Precios → FAQ
+- [ ] Badge Google fiel al mockup (4,6 + estrellas + 67)
+- [ ] Tarifas = KB; ausencias solo en FAQ
+- [ ] Sin CtaBand ni links a equinoterapia/otros programas

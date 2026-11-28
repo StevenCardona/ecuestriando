@@ -99,12 +99,28 @@ Disciplina deportiva. En Ecuestriando se usa la metodología de enseñanza **mé
 
 Clase a la que no se pueda asistir será **reprogramada en el mismo mes** siempre y cuando se cancele con tiempo. Si no dan aviso, se da la clase por vista.
 
-### 4.5 Datos pendientes
+### 4.5 Cómo es la clase (copy UI)
 
-- Nombre completo / bio de instructores: `[por confirmar]`
-- Fotos oficiales de sede y clases: `[por confirmar]`
+Presentar **método Lupe** + hechos de horario/duración/público (secciones 4.3 y público). Sin copy de terceros.
+
+### 4.6 Prueba social y media (maqueta)
+
+- Badge Google UI: **4,6** · estrellas · **67 opiniones**.
+- Reseñas de maqueta (nombres/citas provisionales en el sitio hasta confirmar reales).
+- Video de la escuela (embed): `[por confirmar]`
+
+### 4.7 Caballos y profesores (maqueta)
+
+Nombres, bios y fotos de caballos/instructores en la UI de Escuela son **contenido provisional de maqueta** hasta confirmar datos reales.
+
+### 4.8 Datos pendientes
+
+- Nombre completo / bio real de instructores: `[por confirmar]`
+- Listado real de caballos: `[por confirmar]`
+- Fotos oficiales de sede y clases: `[por confirmar]` (usar assets existentes en maqueta)
 - Primera clase gratuita u oferta de prueba: `[por confirmar]`
 - Cupos / niveles / edad mínima exacta: `[por confirmar]`
+- Reseñas Google textuales confirmadas: `[por confirmar]`
 
 ---
 

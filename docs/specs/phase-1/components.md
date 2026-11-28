@@ -16,16 +16,47 @@ Banner a sangre (LCP). Una imagen de fondo con overlay legible; copy encima.
 
 | Campo | Notas |
 | --- | --- |
-| `badges` (opcional) | `{ src, alt, label }[]` — logos + nombre (ej. Fedequinas, Asdeoccidente) |
-| `h1` / `title` | Un solo H1 de la página |
+| `ratingBadge` (opcional) | Slot encima del h1 — normalmente `GoogleRatingBadge`. Único elemento sobre el título. |
+| `eyebrow` (opcional) | Ceja Montserrat uppercase (ej. Escuela · Caballo de paso) |
+| `badges` (opcional) | `{ src, alt, label }[]` — logos + nombre (ej. Fedequinas, Asdeoccidente). Omitir en Escuela. |
+| `h1` / `title` | Un solo H1 de la página; tipografía ancha y legible |
 | Apoyo | 1–2 frases Inter |
 | CTA primario | Button Primary (WhatsApp o ruta) |
 | CTA secundario (opcional) | Button Secondary o text link |
 | `image` | `priority` en `full` |
+| Overlay | Degradado **izquierda → derecha** (`from-secondary` → transparente) + refuerzo inferior suave. No capa plana uniforme. |
 
 **Variantes:** `full` · `compact`
 
 **Alineación:** `text-center lg:text-left`.
+
+---
+
+## GoogleRatingBadge
+
+Pill compacto fiel al mockup de Google Reviews.
+
+| Campo | Notas |
+| --- | --- |
+| Layout | G · rating **4,6** · 5 estrellas · **67 opiniones** |
+| Visual | Fondo charcoal, texto blanco, estrellas amarillas |
+
+Uso: encima del h1 en PageHero Escuela; opcional en ReviewList.
+
+---
+
+## ClassSession
+
+Cómo es la clase con datos propios (método Lupe + hechos KB) y **una** foto.
+
+| Campo | Notas |
+| --- | --- |
+| Copy | Ceja, headline, cuerpo |
+| Hechos | Lista vertical numerada (label + valor); no grilla de cards |
+| Media | Una foto (sin carrusel) |
+| Temas | Cards “Lo que trabajamos…” con scroll horizontal |
+
+Desktop: split copy \| foto. Mobile: copy centrado + foto.
 
 ---
 
@@ -74,7 +105,7 @@ Galería fotográfica con ratios fijos (sin CLS). Gradiente inferior + `title` /
 
 | Id | Layout |
 | --- | --- |
-| `featured` | Una imagen grande + grilla de apoyo (Home) |
+| `featured` | Desktop: una imagen grande + grilla 2×2. **Mobile:** una tile por fila, mismo aspect ratio en todas. |
 | `grid` | Grilla uniforme 2×2 / 3 columnas |
 | `strip` | Tira horizontal / scroll suave en mobile |
 
@@ -124,7 +155,8 @@ Grilla de programas / accesos.
 | `overlay` | Cards altas con foto a sangre + título sobre gradiente (Home / DS “servicios”) |
 | `cards-4` | Hasta 4 cards clásicas (foto + texto debajo) |
 | `cards-3` | Tres programas cortos |
-| `list` | Lista más densa (Escuela: estimulación / edad de oro / monta) |
+| `list` | Lista más densa |
+| `hideCta` | Prop: oculta “Saber más” (caballos / profesores informativos) |
 
 **Rutas de producto (fase 1)**
 
@@ -141,16 +173,18 @@ Grilla de programas / accesos.
 
 ## ReviewList
 
-Prueba social (estructura tipo Google / reseñas reales).
+Prueba social (estructura tipo Google / reseñas reales) + slot de video opcional.
 
 | Campo | Notas |
 | --- | --- |
-| Título | Ej. “Lo que dicen de nosotros” |
+| Título | Ej. “Así se vive la escuela” |
+| Apoyo | Opcional; puede mencionar “Más de 67 opiniones” |
 | Ítems | Cita · nombre · origen (Google / etc.) · foto opcional · rating solo si es real |
+| `video` (opcional) | URL embed. Sin URL: placeholder 16/9 honesto (“Video por confirmar”), no fingir play |
 
-**Estado sin datos:** **omitir** la sección en la página (no mostrar mensaje vacío ni inventar reseñas).
+**Estado sin citas:** se puede mostrar la sección si hay `video` o refuerzo Google; **no** inventar reseñas.
 
-**Variante:** `cards` (carrusel o grilla de 2–3).
+**Variantes:** `cards` · `marquee` (dos filas en direcciones opuestas, lento; reduced-motion → grilla).
 
 ---
 
@@ -263,6 +297,8 @@ Grid de personas (foto, nombre, rol).
 ```ts
 import {
   PageHero,
+  GoogleRatingBadge,
+  ClassSession,
   QuickLinksStrip,
   MediaGallery,
   StatsBand,
@@ -271,6 +307,9 @@ import {
   EditorialSplit,
   PillarMoments,
   ReviewList,
+  PricingCards,
+  InfoFacts,
+  CtaBand,
 } from "@/shared/components/sections"
 ```
 
@@ -281,13 +320,15 @@ Todas las secciones del catálogo son **dumb** (solo props). El smart layer vive
 | Componente | Home | School | Equino | About | Contact | Events |
 | --- | --- | --- | --- | --- | --- | --- |
 | PageHero | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| GoogleRatingBadge | ✓ reseñas | ✓ hero | | | | |
+| ClassSession | | ✓ | | | | |
 | QuickLinksStrip | ✓ | opcional | | | | |
 | StatsBand | ✓ | | | opcional | | |
 | PillarMoments | | | | ✓ | | |
 | MediaGallery | ✓ featured | ✓ | ✓ | ✓ | | |
-| EditorialSplit | | ✓ | ✓ | ✓ | | |
-| ProgramGrid | ✓ overlay | ✓ list | | | | |
-| ReviewList | omitir sin datos | | | | | |
+| EditorialSplit | | opcional | ✓ | ✓ | | |
+| ProgramGrid | ✓ overlay | ✓ caballos/profs | | | | |
+| ReviewList | ✓ | ✓ + video | | | | |
 | FaqList | ✓ | ✓ | ✓ | | opcional | |
 | PricingCards | | ✓ | | | | |
 | InfoFacts | | ✓ | | | | |

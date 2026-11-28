@@ -30,7 +30,7 @@ export const navItems: NavItem[] = [
   { label: "Contacto", href: "/contact" },
 ]
 
-export function getWhatsAppUrl(message = siteConfig.whatsappMessage) {
+export function getWhatsAppUrl(message: string = siteConfig.whatsappMessage) {
   const text = encodeURIComponent(message)
   return `https://wa.me/${siteConfig.phoneE164}?text=${text}`
 }

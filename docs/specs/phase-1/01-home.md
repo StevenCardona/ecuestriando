@@ -34,11 +34,12 @@ Primera impresión alineada al design system: conexión persona–caballo, camin
 3. MediaGallery (`featured`)
 4. StatsBand (contadores animados)
 5. ProgramGrid (`overlay`)
-6. FaqList (6 ítems)
-7. *(shell)* ContactLocation (canales + mapa embed, sin formulario)
-8. *(shell)* Footer
+6. ReviewList (reseñas de maqueta)
+7. FaqList (6 ítems)
+8. *(shell)* ContactLocation (canales + mapa embed, sin formulario)
+9. *(shell)* Footer
 
-**Fuera de Home:** PillarMoments, EditorialSplit, ReviewList (sin reseñas en KB).
+**Fuera de Home:** PillarMoments, EditorialSplit.
 
 ---
 
@@ -63,7 +64,7 @@ Sin ceja “Educación · Conexión · Bienestar”.
 | --- | --- |
 | Escuela de Chalanería | `/school` |
 | Equinoterapia | `/equinotherapy` |
-| Monta recreativa | `/school#monta-recreativa` |
+| Monta recreativa | WhatsApp |
 | Eventos | `/events` |
 
 ---
@@ -80,7 +81,7 @@ Sin ceja “Educación · Conexión · Bienestar”.
 
 ## 4. StatsBand
 
-Fondo secondary. Cards compactas (icono + label · cifra debajo). Contadores animados al entrar en viewport.
+Fondo secondary, contenido centrado (ceja + título + apoyo). Fila de 4 cifras: icono → número animado → label. Sin cards con borde.
 
 | Valor | Label |
 | --- | --- |
@@ -89,17 +90,23 @@ Fondo secondary. Cards compactas (icono + label · cifra debajo). Contadores ani
 | 120+ | Estudiantes (provisional) |
 | 18+ | Campeonatos (provisional) |
 
-Sin logos de aval aquí (van en el hero). Sin “martes–sábado” ni “avales institucionales”.
+Sin logos de aval aquí (van en el hero).
 
 ---
 
 ## 5. ProgramGrid — `overlay`
 
-Gradiente inferior fuerte. 5 programas KB.
+Gradiente inferior fuerte. 5 programas KB. Chalanería → `/school`; equinoterapia → `/equinotherapy`; estimulación / edad de oro / monta → WhatsApp.
 
 ---
 
-## 6. FaqList
+## 6. ReviewList — `marquee`
+
+Reseñas de maqueta (≈10) + badge Google. Dos filas en direcciones opuestas. Antes del FAQ.
+
+---
+
+## 7. FaqList
 
 6 preguntas: ubicación, agenda WhatsApp, programas, horario paso, edades, método Lupe.
 

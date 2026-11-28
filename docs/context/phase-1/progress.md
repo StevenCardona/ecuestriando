@@ -1,6 +1,6 @@
 ﻿# Phase 1 — Progress
 
-Last updated: 2026-11-27
+Last updated: 2026-11-28
 
 This board tracks docs readiness and build units.
 
@@ -24,7 +24,7 @@ This board tracks docs readiness and build units.
 | --- | --- | --- |
 | Foundation | [`00-foundation.md`](../../specs/phase-1/00-foundation.md) | Done |
 | Home | [`01-home.md`](../../specs/phase-1/01-home.md) | Done |
-| School | [`02-school.md`](../../specs/phase-1/02-school.md) | Not started |
+| School | [`02-school.md`](../../specs/phase-1/02-school.md) | Done |
 | Equinotherapy | [`03-equinotherapy.md`](../../specs/phase-1/03-equinotherapy.md) | Not started |
 | About | [`04-about.md`](../../specs/phase-1/04-about.md) | Not started |
 | Contact | [`05-contact.md`](../../specs/phase-1/05-contact.md) | Not started |
@@ -34,4 +34,7 @@ This board tracks docs readiness and build units.
 
 - `web/` boots with SiteShell (Header · body · ContactLocation sin form · Footer).
 - Home alineado al design system: Hero + QuickLinksStrip + Gallery + StatsBand (avales) + ProgramGrid overlay + FAQ; fotos reales en `public/images`.
+- School: Hero (Google 4,6/67) · ClassSession KB · Gallery · Caballos · Reseñas · Profesores · Precios · FAQ (ausencias). Sin CtaBand ni otros programas.
+- Home: ReviewList antes del FAQ; anclas estimulación/edad/monta → WhatsApp.
+- Shared: PageHero degradado L→R; MediaGallery mobile 1 tile/fila; favicon `logo.ico`.
 - Visual: tokens DS, gradiente cream/peach, nav activa naranja, pills.

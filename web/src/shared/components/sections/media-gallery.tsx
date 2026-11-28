@@ -17,9 +17,11 @@ type MediaGalleryProps = {
 function GalleryTile({
   item,
   className,
+  sizes = "(max-width: 1024px) 100vw, 33vw",
 }: {
   item: GalleryItem
   className?: string
+  sizes?: string
 }) {
   return (
     <article
@@ -30,14 +32,15 @@ function GalleryTile({
         alt={item.alt}
         fill
         className="object-cover"
-        sizes="(max-width: 1024px) 50vw, 33vw"
+        sizes={sizes}
       />
-      <div className="absolute inset-0 bg-gradient-to-t from-secondary/90 via-secondary/35 to-transparent" />
-      <div className="absolute inset-x-0 bottom-0 p-3 sm:p-4">
-        <h3 className="font-ui text-sm font-semibold text-cream sm:text-base">
+      <div className="absolute inset-0 bg-gradient-to-r from-secondary/80 via-secondary/35 to-transparent" />
+      <div className="absolute inset-0 bg-gradient-to-t from-secondary/90 via-secondary/20 to-transparent" />
+      <div className="absolute inset-x-0 bottom-0 p-4 sm:p-5">
+        <h3 className="font-ui text-base font-semibold text-cream sm:text-lg">
           {item.title}
         </h3>
-        <p className="mt-1 line-clamp-2 text-xs text-cream/85 sm:text-sm">
+        <p className="mt-1 line-clamp-2 text-sm text-cream/85">
           {item.caption}
         </p>
       </div>
@@ -68,23 +71,51 @@ export function MediaGallery({
         ) : null}
 
         {variant === "featured" && featured ? (
-          <div className="mt-8 grid gap-4 lg:grid-cols-2 lg:items-stretch lg:gap-4">
-            <GalleryTile
-              item={featured}
-              className="aspect-[4/3] lg:aspect-auto lg:min-h-[28rem]"
-            />
-            <div className="grid grid-cols-2 grid-rows-2 gap-4 lg:h-full lg:min-h-[28rem]">
-              {rest.slice(0, 4).map((item) => (
+          <>
+            {/* Mobile: one full-width tile per row, equal aspect */}
+            <div className="mt-8 flex flex-col gap-4 lg:hidden">
+              {items.map((item) => (
                 <GalleryTile
                   key={item.src + item.title}
                   item={item}
-                  className="h-full min-h-[9rem]"
+                  className="aspect-[4/3] w-full"
+                  sizes="100vw"
                 />
               ))}
             </div>
+
+            {/* Desktop: featured + 2×2 */}
+            <div className="mt-8 hidden gap-4 lg:grid lg:grid-cols-2 lg:items-stretch">
+              <GalleryTile
+                item={featured}
+                className="min-h-[28rem]"
+                sizes="50vw"
+              />
+              <div className="grid h-full min-h-[28rem] grid-cols-2 grid-rows-2 gap-4">
+                {rest.slice(0, 4).map((item) => (
+                  <GalleryTile
+                    key={item.src + item.title}
+                    item={item}
+                    className="h-full min-h-0"
+                    sizes="25vw"
+                  />
+                ))}
+              </div>
+            </div>
+          </>
+        ) : variant === "strip" ? (
+          <div className="mt-8 flex gap-4 overflow-x-auto pb-2 snap-x snap-mandatory">
+            {items.map((item) => (
+              <GalleryTile
+                key={item.src + item.title}
+                item={item}
+                className="aspect-[4/3] w-[85%] shrink-0 snap-start sm:w-[45%] md:w-[30%]"
+                sizes="85vw"
+              />
+            ))}
           </div>
         ) : (
-          <div className="mt-8 grid grid-cols-2 gap-4 md:grid-cols-3">
+          <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3">
             {items.map((item) => (
               <GalleryTile
                 key={item.src + item.title}
