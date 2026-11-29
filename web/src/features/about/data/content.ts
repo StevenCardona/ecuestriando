@@ -77,7 +77,7 @@ export const aboutContent = {
   },
   avales: {
     title: "Avalados por",
-    support: "Respaldados por federaciones del sector ecuestre en Palmira.",
+    support: "Respaldados por federaciones ecuestres.",
     items: [
       {
         src: "/images/fedeequinas.png",

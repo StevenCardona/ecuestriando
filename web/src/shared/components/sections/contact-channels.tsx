@@ -1,25 +1,16 @@
 import { Mail, MapPin, Phone } from "lucide-react"
 import { SocialLinks } from "@/shared/components/social-links"
-import { WhatsAppCta } from "@/shared/components/whatsapp-cta"
 import { siteConfig } from "@/shared/config/site"
 
 type ContactChannelsProps = {
   title?: string
-  helpCopy: string
-  hoursNote?: string
-  whatsappMessage?: string
 }
 
-export function ContactChannels({
-  title = "Canales",
-  helpCopy,
-  hoursNote,
-  whatsappMessage,
-}: ContactChannelsProps) {
+export function ContactChannels({ title = "Canales" }: ContactChannelsProps) {
   return (
     <section className="bg-cream py-14 lg:py-20">
-      <div className="mx-auto grid max-w-7xl gap-10 px-5 lg:grid-cols-2 lg:gap-14 lg:px-12">
-        <div className="text-center lg:text-left">
+      <div className="mx-auto max-w-7xl px-5 lg:px-12">
+        <div className="mx-auto max-w-xl text-center lg:mx-0 lg:text-left">
           <h2 className="font-display text-3xl font-bold text-secondary lg:text-4xl">
             {title}
           </h2>
@@ -63,19 +54,6 @@ export function ContactChannels({
             </li>
           </ul>
 
-          {hoursNote ? (
-            <p className="mt-6 text-sm text-muted-foreground">{hoursNote}</p>
-          ) : null}
-
-          <div className="mt-8 flex justify-center lg:justify-start">
-            <WhatsAppCta
-              size="lg"
-              label="Escribir por WhatsApp"
-              message={whatsappMessage}
-              showArrow
-            />
-          </div>
-
           <div className="mt-8">
             <p className="font-ui text-sm font-semibold text-secondary">
               Redes
@@ -85,13 +63,6 @@ export function ContactChannels({
               className="mt-3 justify-center gap-4 lg:justify-start [&_a]:text-secondary [&_a]:hover:text-primary"
             />
           </div>
-        </div>
-
-        <div className="rounded-2xl border border-border/70 bg-card p-6 text-left shadow-[var(--shadow-card)] lg:p-8">
-          <h3 className="font-ui text-base font-semibold text-secondary">
-            Qué escribir
-          </h3>
-          <p className="mt-3 text-muted-foreground">{helpCopy}</p>
         </div>
       </div>
     </section>

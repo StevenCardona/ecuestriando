@@ -56,7 +56,7 @@ Mostrar cómo es la familia Ecuestriando: Club Deportivo en Palmira, slogan y pi
 | Ceja | Sobre Ecuestriando |
 | Headline | Quiénes somos |
 | Cuerpo | Dos párrafos; `*peso*` (semibold) y `**subrayado**` con moderación |
-| Bullets | 2 ítems; énfasis mixto |
+| Bullets | 2 ítems numerados (`01`… en círculo primary); mismo tamaño de texto que el cuerpo |
 | Imagen | Pista / persona–caballo |
 
 ---
@@ -77,9 +77,9 @@ Mostrar cómo es la familia Ecuestriando: Club Deportivo en Palmira, slogan y pi
 | Campo | Contenido |
 | --- | --- |
 | Título | Avalados por |
-| Subtítulo | Respaldados por federaciones del sector ecuestre en Palmira. (**no** repetir Fedequinas/Asdeoccidente en texto) |
+| Subtítulo | Respaldados por federaciones ecuestres. (**no** repetir Fedequinas/Asdeoccidente en texto) |
 | Logos | Fedequinas · Asdeoccidente (izquierda) |
-| Cifras | Misma fila a la derecha; número + label; divisores verticales naranja |
+| Cifras | Desktop: misma fila a la derecha; número + label; divisores verticales naranja. Mobile: grilla 2×2 sin scroll horizontal |
 
 **Métricas provisionales (maqueta):**
 
@@ -109,6 +109,6 @@ ContactLocation + Footer (Contacto con iconos MapPin / Phone / Mail).
 - [ ] Quiénes somos: 2 párrafos + 2 bullets
 - [ ] Galería PillarMoments con alturas iguales
 - [ ] Pilares scroll horizontal en mobile
-- [ ] Cifras en fila clara con divisores naranja; sin panel oscuro
+- [ ] Cifras en fila clara con divisores naranja en desktop; 2×2 en mobile; sin panel oscuro
 - [ ] Sin sección “Palmira / sede y gente”
 - [ ] Footer Contacto con iconos

@@ -127,26 +127,24 @@ function CopyBlock({
       </h2>
       <BodyCopy body={body} />
       {bullets?.length ? (
-        <ul className="mt-5 flex flex-col gap-2 text-left">
-          {bullets.map((item) => (
-            <li
-              key={item}
-              className="flex items-start gap-2.5 text-sm text-muted-foreground"
-            >
-              <span
-                className="mt-2 size-1.5 shrink-0 rounded-full bg-primary"
-                aria-hidden
-              />
-              <RichText>{item}</RichText>
+        <ol className="mt-5 flex flex-col gap-4 text-left">
+          {bullets.map((item, index) => (
+            <li key={item} className="flex gap-4">
+              <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-primary font-ui text-sm font-bold text-primary-foreground">
+                {String(index + 1).padStart(2, "0")}
+              </span>
+              <RichText as="p" className="text-muted-foreground">
+                {item}
+              </RichText>
             </li>
           ))}
-        </ul>
+        </ol>
       ) : null}
       {pulses?.length ? (
         <ol className="mt-6 flex flex-col gap-4">
           {pulses.map((pulse, index) => (
-            <li key={pulse.label} className="flex gap-3 text-left">
-              <span className="font-ui text-sm font-bold text-primary">
+            <li key={pulse.label} className="flex gap-4 text-left">
+              <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-primary font-ui text-sm font-bold text-primary-foreground">
                 {String(index + 1).padStart(2, "0")}
               </span>
               <div>

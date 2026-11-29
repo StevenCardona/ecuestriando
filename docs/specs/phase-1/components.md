@@ -53,7 +53,7 @@ Cómo es la clase con datos propios (método Lupe + hechos KB) y **una** foto.
 | Campo | Notas |
 | --- | --- |
 | Copy | Ceja, headline, cuerpo |
-| Hechos | Lista vertical numerada (label + valor); no grilla de cards |
+| Hechos | Lista vertical numerada `01`… en círculo primary (label + valor); no grilla de cards |
 | Media | Una foto (sin carrusel) |
 | Temas | Cards “Lo que trabajamos…” con scroll horizontal |
 
@@ -132,9 +132,9 @@ Presentación narrativa (no lista básica). Patrón editorial del design system.
 | `eyebrow` (opcional) | `SectionEyebrow` — ceja naranja uppercase + línea corta encima del headline |
 | `imagePosition` | `left` (default) \| `right` — lado de la media en `side`, `dark` y `gallery`. No aplica a `overlay`. |
 | `body` | `string` o `string[]`. `RichText`: `*frase*` → semibold; `**frase**` → subrayado primary (usar con moderación) |
-| `bullets` (opcional) | Lista corta con punto naranja; mismas marcas |
+| `bullets` (opcional) | Lista corta numerada `01`… en círculo primary; mismo tamaño de texto que el cuerpo |
 | Panel | Fondo cream/blanco; cita slogan o headline; cuerpo; CTA opcional |
-| Pulsos (opcional) | 2–3 frases cortas numeradas o con label (llegar · vincularse · transformar) |
+| Pulsos (opcional) | 2–3 ítems con label + texto; mismo número en círculo primary (`01`…) |
 | CTA | Si es WhatsApp → mismo `WhatsAppCta` verde del sitio (label configurable) |
 
 **Variantes**
@@ -209,7 +209,7 @@ Prueba social (estructura tipo Google / reseñas reales) + slot de video opciona
 | Apoyo | Opcional |
 | Ítems | Cita · nombre · origen (Google / etc.) · rating solo si es real |
 | `showGoogleBadge` | Opcional — pill 4,6 / 67 |
-| `video` (opcional) | URL embed. Sin URL: placeholder honesto, no fingir play |
+| `video` (opcional) | URL embed. Sin URL: placeholder honesto, no fingir play. Aspect `4/3` mobile · `2/1` desde `lg` |
 | `tone` | `cream` (default) · `peach` |
 
 **Estado sin citas:** se puede mostrar la sección si hay `video` o refuerzo Google; **no** inventar reseñas.
@@ -295,16 +295,16 @@ Banda de cierre antes de ContactLocation.
 
 ## ContactChannels
 
-Solo página Contacto (body). Canales y qué escribir; **no** duplica mapa.
+Solo página Contacto (body). Lista de canales; **no** duplica mapa ni CTA WhatsApp (el CTA vive en PageHero).
 
 | Campo | Notas |
 | --- | --- |
 | Teléfono / WhatsApp | 322 952 2069 |
 | Correo | Ecuestriando@gmail.com |
 | Dirección | km 1 vía a Pradera, Palmira, Valle del Cauca |
-| Copy de ayuda | Qué pasa al escribir / agendar |
+| Redes | Opcional; ocultar hasta URLs reales |
 
-Canales + WhatsApp + Maps → **ContactLocation** del shell (sin formulario mailto).
+Sin horario, sin tarjeta «Qué escribir», sin botón WhatsApp duplicado. Canales + mapa → **ContactLocation** del shell.
 
 ---
 
@@ -318,7 +318,7 @@ Mención de avales Fedequinas · Asdeoccidente (texto o logos cuando existan ass
 | --- | --- |
 | Logos | `fedeequinas.png`, `asdeoccidente.jpg` |
 | `title` / `support` | Título + subtítulo (subtítulo no debe repetir nombres ya en logos) |
-| `stats` (opcional) | Misma fila que logos (desktop): número + label, separadores verticales `primary`, count-up |
+| `stats` (opcional) | Desktop: misma fila que logos, número + label, separadores verticales `primary`, count-up. Mobile: grilla 2×2 sin overflow horizontal |
 
 Usable en Nosotros. Sin `stats` queda solo con logos.
 

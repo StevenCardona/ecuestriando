@@ -140,7 +140,7 @@ export function ReviewList({
         {video ? (
           <div className="mt-8 overflow-hidden rounded-2xl border border-border/70 bg-secondary shadow-[var(--shadow-card)]">
             {video.src ? (
-              <div className="relative aspect-[4/3] w-full md:aspect-[3/2]">
+              <div className="relative aspect-[4/3] w-full lg:aspect-[2/1]">
                 <iframe
                   src={video.src}
                   title={video.title ?? "Video"}
@@ -151,7 +151,7 @@ export function ReviewList({
                 />
               </div>
             ) : (
-              <div className="flex aspect-[4/3] w-full items-center justify-center bg-secondary px-6 text-center md:aspect-[3/2]">
+              <div className="flex aspect-[4/3] w-full items-center justify-center bg-secondary px-6 text-center lg:aspect-[2/1]">
                 <p className="max-w-md font-ui text-sm text-cream/75">
                   {video.placeholder ??
                     "Pronto compartiremos un video de esta experiencia."}

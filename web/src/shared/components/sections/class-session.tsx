@@ -78,7 +78,7 @@ export function ClassSession({
               {facts.map((fact, index) => (
                 <li key={fact.label} className="flex gap-4">
                   <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-primary font-ui text-sm font-bold text-primary-foreground">
-                    {index + 1}
+                    {String(index + 1).padStart(2, "0")}
                   </span>
                   <div>
                     <p className="font-ui text-sm font-semibold text-secondary">

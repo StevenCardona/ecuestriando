@@ -18,16 +18,10 @@ export function ContactPage() {
         title={hero.title}
         support={hero.support}
         primaryCta={hero.primaryCta}
-        secondaryCta={hero.secondaryCta}
         image={hero.image}
       />
 
-      <ContactChannels
-        title={channels.title}
-        helpCopy={channels.helpCopy}
-        hoursNote={channels.hoursNote}
-        whatsappMessage={channels.whatsappMessage}
-      />
+      <ContactChannels title={channels.title} />
 
       <FaqList title={faq.title} items={faq.items} defaultOpenIndex={0} />
     </>

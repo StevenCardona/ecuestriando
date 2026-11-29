@@ -7,7 +7,7 @@ export const contactContent = {
   seo: {
     title: "Contacto · Ecuestriando Palmira",
     description:
-      "WhatsApp 322 952 2069 · Ecuestriando@gmail.com · km 1 vía a Pradera, Palmira. Agenda tu clase de caballo de paso o equinoterapia.",
+      "WhatsApp 322 952 2069 · Ecuestriando@gmail.com · km 1 vía a Pradera, Palmira. Escríbenos por WhatsApp o correo.",
   },
   hero: {
     eyebrow: "Contacto",
@@ -15,14 +15,10 @@ export const contactContent = {
     support:
       "Estamos en Palmira. Escríbenos por WhatsApp o correo; también puedes usar el bloque de ubicación más abajo.",
     primaryCta: {
-      label: "Agenda tu clase",
+      label: "Escribir por WhatsApp",
       href: getWhatsAppUrl(contactWhatsAppMessage),
       external: true,
       message: contactWhatsAppMessage,
-    },
-    secondaryCta: {
-      label: "Ver ubicación",
-      href: "#ubicacion",
     },
     image: {
       src: "/images/socios.webp",
@@ -31,11 +27,6 @@ export const contactContent = {
   },
   channels: {
     title: "Canales",
-    helpCopy:
-      "Cuéntanos si buscas clases de caballo de paso, equinoterapia u otra experiencia. Si puedes, indica días preferidos y si es para niño, joven o adulto. Te respondemos por WhatsApp o correo.",
-    hoursNote:
-      "Clases de caballo de paso: martes a sábado (otros programas: consultar).",
-    whatsappMessage: contactWhatsAppMessage,
   },
   faq: {
     title: "Antes de escribirnos",

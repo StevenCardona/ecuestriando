@@ -33,7 +33,7 @@ function InlineStatItem({
   const count = useCountUp(item.value, active)
 
   return (
-    <div className="flex min-w-[7.5rem] shrink-0 flex-col items-center px-3 text-center sm:min-w-0 sm:flex-1 sm:px-4">
+    <div className="flex min-w-0 flex-col items-center px-2 text-center sm:px-4 lg:flex-1">
       <p className="font-display text-2xl font-bold text-secondary tabular-nums lg:text-3xl">
         {count}
         {item.suffix}
@@ -68,15 +68,24 @@ function InlineStatsRow({ items }: { items: readonly StatItem[] }) {
   }, [])
 
   return (
-    <div
-      ref={ref}
-      className="flex w-full min-w-0 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-    >
-      <div className="flex w-max min-w-full items-stretch justify-between">
+    <div ref={ref} className="w-full min-w-0">
+      {/* Mobile: 2×2 grid */}
+      <div className="grid grid-cols-2 gap-y-6 lg:hidden">
+        {items.map((item) => (
+          <InlineStatItem
+            key={`${item.label}-${item.value}`}
+            item={item}
+            active={active}
+          />
+        ))}
+      </div>
+
+      {/* Desktop: single row with orange dividers */}
+      <div className="hidden items-stretch justify-between lg:flex">
         {items.map((item, index) => (
           <div
             key={`${item.label}-${item.value}`}
-            className="flex items-stretch"
+            className="flex min-w-0 flex-1 items-stretch"
           >
             {index > 0 ? (
               <span
