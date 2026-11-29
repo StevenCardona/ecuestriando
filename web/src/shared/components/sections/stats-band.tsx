@@ -2,10 +2,12 @@
 
 import { useEffect, useRef, useState } from "react"
 import { Clock, Medal, Trophy, Users } from "lucide-react"
+import { SectionEyebrow } from "@/shared/components/ui/section-eyebrow"
+import { useCountUp } from "@/shared/lib/use-count-up"
 
-type StatIcon = "medal" | "clock" | "users" | "trophy"
+export type StatIcon = "medal" | "clock" | "users" | "trophy"
 
-type StatItem = {
+export type StatItem = {
   value: number
   label: string
   icon: StatIcon
@@ -19,36 +21,12 @@ type StatsBandProps = {
   items: readonly StatItem[]
 }
 
-const iconMap = {
+export const statIconMap = {
   medal: Medal,
   clock: Clock,
   users: Users,
   trophy: Trophy,
-}
-
-function useCountUp(target: number, active: boolean, durationMs = 1400) {
-  const [value, setValue] = useState(0)
-
-  useEffect(() => {
-    if (!active) return
-    let frame = 0
-    const start = performance.now()
-
-    const tick = (now: number) => {
-      const progress = Math.min((now - start) / durationMs, 1)
-      const eased = 1 - Math.pow(1 - progress, 3)
-      setValue(Math.round(target * eased))
-      if (progress < 1) {
-        frame = requestAnimationFrame(tick)
-      }
-    }
-
-    frame = requestAnimationFrame(tick)
-    return () => cancelAnimationFrame(frame)
-  }, [active, target, durationMs])
-
-  return value
-}
+} as const
 
 function StatItemView({
   item,
@@ -58,7 +36,7 @@ function StatItemView({
   active: boolean
 }) {
   const count = useCountUp(item.value, active)
-  const Icon = iconMap[item.icon]
+  const Icon = statIconMap[item.icon]
 
   return (
     <div className="flex flex-col items-center text-center">
@@ -102,9 +80,9 @@ export function StatsBand({ eyebrow, title, support, items }: StatsBandProps) {
     <section ref={ref} className="bg-secondary py-10 text-cream lg:py-12">
       <div className="mx-auto max-w-7xl px-5 text-center lg:px-12">
         {eyebrow ? (
-          <p className="font-ui text-xs font-bold tracking-[0.16em] text-primary uppercase">
+          <SectionEyebrow className="tracking-[0.16em] lg:justify-center">
             {eyebrow}
-          </p>
+          </SectionEyebrow>
         ) : null}
         {title ? (
           <h2 className="mt-2 font-display text-3xl font-bold uppercase tracking-wide text-cream md:text-4xl">

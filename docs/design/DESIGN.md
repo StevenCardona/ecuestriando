@@ -204,6 +204,10 @@ Soft rounded system: `rounded-lg` (~8px) default for buttons and inputs; `rounde
 
 ## Components
 
+### Section eyebrow (ceja)
+
+Small Montserrat uppercase label in primary orange (`#F57C00`), preceded by a short horizontal rule (~24px) in the same color. Shared as `SectionEyebrow`. Use above section titles and optional hero overlines — do not invent alternate eyebrow treatments per page.
+
 ### Buttons
 
 - **Primary:** Solid `#F57C00`, white label, optional right arrow; hover `#E65100`.

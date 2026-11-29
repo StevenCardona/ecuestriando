@@ -11,6 +11,7 @@ import {
   Wrench,
   type LucideIcon,
 } from "lucide-react"
+import { SectionEyebrow } from "@/shared/components/ui/section-eyebrow"
 import { cn } from "@/shared/lib/utils"
 
 type Fact = {
@@ -67,9 +68,7 @@ export function ClassSession({
       <div className="mx-auto max-w-7xl px-5 lg:px-12">
         <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-14">
           <div className="text-left">
-            <p className="font-ui text-xs font-bold tracking-[0.14em] text-primary uppercase">
-              {eyebrow}
-            </p>
+            <SectionEyebrow className="justify-start">{eyebrow}</SectionEyebrow>
             <h2 className="mt-3 font-display text-3xl font-bold text-secondary lg:text-4xl">
               {headline}
             </h2>

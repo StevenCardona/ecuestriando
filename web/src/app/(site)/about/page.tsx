@@ -1,5 +1,12 @@
-﻿import StubPage from "@/features/layout/components/stub-page"
+﻿import type { Metadata } from "next"
+import { AboutPage } from "@/features/about/app/about-page"
+import { aboutContent } from "@/features/about/data/content"
 
-export default function AboutPage() {
-  return <StubPage title="Nosotros" />
+export const metadata: Metadata = {
+  title: { absolute: aboutContent.seo.title },
+  description: aboutContent.seo.description,
+}
+
+export default function Page() {
+  return <AboutPage />
 }

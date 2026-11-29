@@ -42,12 +42,12 @@ Página propia del programa de **terapia asistida con caballos**. Comunicar el p
 
 | Campo | Contenido |
 | --- | --- |
-| Ceja | Bienestar · Conexión |
+| Ceja | Ninguna (la ceja vive en el EditorialSplit debajo) |
 | `h1` | Equinoterapia |
 | Apoyo | Terapia asistida con caballos en un entorno cercano y seguro. |
 | Highlights | Vínculo calmado · Acompañamiento por WhatsApp · Sede km 1 vía a Pradera, Palmira |
 | CTA primario | **Hablar por WhatsApp** (mensaje equinoterapia) |
-| Sin | CTA secundario · badges de avales |
+| Sin | Ceja · CTA secundario · badges de avales |
 
 ---
 

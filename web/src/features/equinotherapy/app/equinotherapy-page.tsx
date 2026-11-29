@@ -23,7 +23,6 @@ export function EquinotherapyPage() {
     <>
       <PageHero
         variant="full"
-        eyebrow={hero.eyebrow}
         title={hero.title}
         support={hero.support}
         highlights={hero.highlights}
@@ -33,6 +32,7 @@ export function EquinotherapyPage() {
 
       <EditorialSplit
         variant="gallery"
+        imagePosition="right"
         eyebrow={editorial.eyebrow}
         headline={editorial.headline}
         body={editorial.body}

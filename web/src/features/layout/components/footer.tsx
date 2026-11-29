@@ -1,4 +1,5 @@
 ﻿import Link from "next/link"
+import { Mail, MapPin, Phone } from "lucide-react"
 import { BrandLockup } from "@/features/layout/components/brand-lockup"
 import { SocialLinks } from "@/shared/components/social-links"
 import { navItems, siteConfig } from "@/shared/config/site"
@@ -37,22 +38,27 @@ export function Footer() {
           <h2 className="font-ui text-sm font-bold tracking-wide uppercase">
             Contacto
           </h2>
-          <ul className="mt-4 flex flex-col gap-2 text-sm text-cream/85">
-            <li>{siteConfig.address}</li>
+          <ul className="mt-4 flex flex-col gap-2.5 text-sm text-cream/85">
+            <li className="inline-flex items-start gap-2">
+              <MapPin className="mt-0.5 size-4 shrink-0" aria-hidden />
+              <span>{siteConfig.address}</span>
+            </li>
             <li>
               <a
                 href={`tel:+${siteConfig.phoneE164}`}
-                className="hover:text-primary"
+                className="inline-flex items-start gap-2 transition-colors hover:text-primary"
               >
-                {siteConfig.phoneDisplay}
+                <Phone className="mt-0.5 size-4 shrink-0" aria-hidden />
+                <span>{siteConfig.phoneDisplay}</span>
               </a>
             </li>
             <li>
               <a
                 href={`mailto:${siteConfig.email}`}
-                className="hover:text-primary"
+                className="inline-flex items-start gap-2 transition-colors hover:text-primary"
               >
-                {siteConfig.email}
+                <Mail className="mt-0.5 size-4 shrink-0" aria-hidden />
+                <span>{siteConfig.email}</span>
               </a>
             </li>
           </ul>

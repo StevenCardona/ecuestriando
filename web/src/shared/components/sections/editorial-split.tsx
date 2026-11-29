@@ -1,6 +1,8 @@
 ﻿import Link from "next/link"
 import { ArrowRight } from "lucide-react"
+import { RichText } from "@/shared/components/rich-text"
 import { SafeImage } from "@/shared/components/safe-image"
+import { SectionEyebrow } from "@/shared/components/ui/section-eyebrow"
 import { WhatsAppCta } from "@/shared/components/whatsapp-cta"
 import { buttonVariants } from "@/shared/components/ui/button"
 import { cn } from "@/shared/lib/utils"
@@ -18,10 +20,15 @@ type EditorialCta = {
 
 type EditorialSplitProps = {
   variant?: "overlay" | "side" | "dark" | "gallery"
+  /** Media column side for side / dark / gallery. Default left. */
+  imagePosition?: "left" | "right"
   headline: string
   eyebrow?: string
   quote?: string
-  body: string
+  /** One or more body paragraphs */
+  body: string | readonly string[]
+  /** Short orange-dot bullets under the body */
+  bullets?: readonly string[]
   pulses?: readonly Pulse[]
   cta?: EditorialCta
   /** Single media (overlay / side / dark) */
@@ -72,11 +79,26 @@ function EditorialCtaButton({ cta }: { cta: EditorialCta }) {
   )
 }
 
+function BodyCopy({ body }: { body: string | readonly string[] }) {
+  const paragraphs = typeof body === "string" ? [body] : body
+
+  return (
+    <div className="mt-4 space-y-3 text-muted-foreground">
+      {paragraphs.map((paragraph) => (
+        <RichText key={paragraph.slice(0, 48)} as="p">
+          {paragraph}
+        </RichText>
+      ))}
+    </div>
+  )
+}
+
 function CopyBlock({
   eyebrow,
   quote,
   headline,
   body,
+  bullets,
   pulses,
   cta,
   framed,
@@ -84,7 +106,8 @@ function CopyBlock({
   eyebrow?: string
   quote?: string
   headline: string
-  body: string
+  body: string | readonly string[]
+  bullets?: readonly string[]
   pulses?: readonly Pulse[]
   cta?: EditorialCta
   framed?: boolean
@@ -93,11 +116,7 @@ function CopyBlock({
 
   const content = (
     <>
-      {lead ? (
-        <p className="font-ui text-sm font-bold tracking-wide text-primary uppercase">
-          {lead}
-        </p>
-      ) : null}
+      {lead ? <SectionEyebrow>{lead}</SectionEyebrow> : null}
       <h2
         className={cn(
           "font-display text-3xl font-bold text-secondary lg:text-4xl",
@@ -106,7 +125,23 @@ function CopyBlock({
       >
         {headline}
       </h2>
-      <p className="mt-4 text-muted-foreground">{body}</p>
+      <BodyCopy body={body} />
+      {bullets?.length ? (
+        <ul className="mt-5 flex flex-col gap-2 text-left">
+          {bullets.map((item) => (
+            <li
+              key={item}
+              className="flex items-start gap-2.5 text-sm text-muted-foreground"
+            >
+              <span
+                className="mt-2 size-1.5 shrink-0 rounded-full bg-primary"
+                aria-hidden
+              />
+              <RichText>{item}</RichText>
+            </li>
+          ))}
+        </ul>
+      ) : null}
       {pulses?.length ? (
         <ol className="mt-6 flex flex-col gap-4">
           {pulses.map((pulse, index) => (
@@ -149,37 +184,58 @@ const galleryAspects = [
 
 export function EditorialSplit({
   variant = "overlay",
+  imagePosition = "left",
   headline,
   eyebrow,
   quote,
   body,
+  bullets,
   pulses,
   cta,
   image,
   images,
 }: EditorialSplitProps) {
+  const mediaFirst = imagePosition === "left"
+
   if (variant === "gallery" && images?.length) {
+    const copy = (
+      <CopyBlock
+        eyebrow={eyebrow}
+        headline={headline}
+        body={body}
+        bullets={bullets}
+        pulses={pulses}
+        cta={cta}
+      />
+    )
+    const collage = (
+      <div className="mx-auto grid w-full max-w-md grid-cols-2 gap-3 sm:gap-4 lg:max-w-none">
+        {images.slice(0, 4).map((item, index) => (
+          <SafeImage
+            key={item.src + item.alt}
+            src={item.src}
+            alt={item.alt}
+            aspectClassName={galleryAspects[index % galleryAspects.length]}
+            frameClassName="shadow-[var(--shadow-card)]"
+          />
+        ))}
+      </div>
+    )
+
     return (
       <section className="bg-cream py-14 lg:py-20">
         <div className="mx-auto grid max-w-7xl items-center gap-10 px-5 lg:grid-cols-2 lg:gap-14 lg:px-12">
-          <CopyBlock
-            eyebrow={eyebrow}
-            headline={headline}
-            body={body}
-            pulses={pulses}
-            cta={cta}
-          />
-          <div className="mx-auto grid w-full max-w-md grid-cols-2 gap-3 sm:gap-4 lg:max-w-none">
-            {images.slice(0, 4).map((item, index) => (
-              <SafeImage
-                key={item.src + item.alt}
-                src={item.src}
-                alt={item.alt}
-                aspectClassName={galleryAspects[index % galleryAspects.length]}
-                frameClassName="shadow-[var(--shadow-card)]"
-              />
-            ))}
-          </div>
+          {mediaFirst ? (
+            <>
+              {collage}
+              {copy}
+            </>
+          ) : (
+            <>
+              {copy}
+              {collage}
+            </>
+          )}
         </div>
       </section>
     )
@@ -191,6 +247,7 @@ export function EditorialSplit({
       quote={quote}
       headline={headline}
       body={body}
+      bullets={bullets}
       pulses={pulses}
       cta={cta}
       framed
@@ -217,40 +274,68 @@ export function EditorialSplit({
   }
 
   if (variant === "dark" && image) {
+    const media = (
+      <SafeImage
+        src={image.src}
+        alt={image.alt}
+        aspectClassName="aspect-[4/3]"
+      />
+    )
+    const copy = (
+      <div className="text-cream [&_h2]:text-cream [&_p]:text-cream/80 [&_.text-muted-foreground]:text-cream/75 [&_.text-secondary]:text-cream">
+        <CopyBlock
+          eyebrow={eyebrow}
+          quote={quote}
+          headline={headline}
+          body={body}
+          bullets={bullets}
+          pulses={pulses}
+          cta={cta}
+        />
+      </div>
+    )
+
     return (
       <section className="bg-secondary py-14 lg:py-20">
         <div className="mx-auto grid max-w-7xl gap-8 px-5 lg:grid-cols-2 lg:px-12">
-          <SafeImage
-            src={image.src}
-            alt={image.alt}
-            aspectClassName="aspect-[4/3]"
-          />
-          <div className="text-cream [&_h2]:text-cream [&_p]:text-cream/80 [&_.text-muted-foreground]:text-cream/75 [&_.text-secondary]:text-cream">
-            <CopyBlock
-              eyebrow={eyebrow}
-              quote={quote}
-              headline={headline}
-              body={body}
-              pulses={pulses}
-              cta={cta}
-            />
-          </div>
+          {mediaFirst ? (
+            <>
+              {media}
+              {copy}
+            </>
+          ) : (
+            <>
+              {copy}
+              {media}
+            </>
+          )}
         </div>
       </section>
     )
   }
 
+  const sideMedia = image ? (
+    <SafeImage
+      src={image.src}
+      alt={image.alt}
+      aspectClassName="aspect-[4/3]"
+    />
+  ) : null
+
   return (
     <section className="bg-cream py-14 lg:py-20">
       <div className="mx-auto grid max-w-7xl gap-8 px-5 lg:grid-cols-2 lg:px-12">
-        {image ? (
-          <SafeImage
-            src={image.src}
-            alt={image.alt}
-            aspectClassName="aspect-[4/3]"
-          />
-        ) : null}
-        {panel}
+        {mediaFirst ? (
+          <>
+            {sideMedia}
+            {panel}
+          </>
+        ) : (
+          <>
+            {panel}
+            {sideMedia}
+          </>
+        )}
       </div>
     </section>
   )

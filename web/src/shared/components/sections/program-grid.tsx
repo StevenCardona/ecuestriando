@@ -5,6 +5,7 @@ import Image from "next/image"
 import Link from "next/link"
 import { ArrowLeft, ArrowRight } from "lucide-react"
 import { buttonVariants } from "@/shared/components/ui/button"
+import { SectionEyebrow } from "@/shared/components/ui/section-eyebrow"
 import { cn } from "@/shared/lib/utils"
 
 type ProgramItem = {
@@ -143,9 +144,9 @@ export function ProgramGrid({
           <div className="flex items-end justify-between gap-4">
             <div className="max-w-2xl text-center lg:text-left">
               {eyebrow ? (
-                <p className="font-ui text-xs font-bold tracking-[0.1em] text-primary uppercase">
+                <SectionEyebrow className="tracking-[0.1em]">
                   {eyebrow}
-                </p>
+                </SectionEyebrow>
               ) : null}
               <h2 className="mt-2 font-display text-3xl font-bold text-secondary lg:text-4xl">
                 {title}

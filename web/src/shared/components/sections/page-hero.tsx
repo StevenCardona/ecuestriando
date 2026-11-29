@@ -2,6 +2,7 @@
 import Image from "next/image"
 import Link from "next/link"
 import { buttonVariants } from "@/shared/components/ui/button"
+import { SectionEyebrow } from "@/shared/components/ui/section-eyebrow"
 import { WhatsAppCta } from "@/shared/components/whatsapp-cta"
 import { cn } from "@/shared/lib/utils"
 
@@ -113,14 +114,14 @@ export function PageHero({
         ) : null}
 
         {eyebrow ? (
-          <p
+          <SectionEyebrow
             className={cn(
-              "font-ui text-xs font-bold tracking-[0.14em] text-primary uppercase",
+              "justify-start",
               ratingBadge || badges?.length ? "mt-4" : null
             )}
           >
             {eyebrow}
-          </p>
+          </SectionEyebrow>
         ) : null}
 
         <h1

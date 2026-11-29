@@ -21,7 +21,7 @@ A fast Next.js site for Club Deportivo Ecuestriando (Palmira). Clear paths to Wh
 | Home | `/` (Inicio) | Not started |
 | School | `/school` (Escuela) | Not started |
 | Equinotherapy | `/equinotherapy` (Equinoterapia) | Not started |
-| About | `/about` (Nosotros) | Not started |
+| About | `/about` (Nosotros) | Done |
 | Contact | `/contact` (Contacto) | Not started |
 | Events | `/events` (Eventos) | Done |
 

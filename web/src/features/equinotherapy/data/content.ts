@@ -10,7 +10,6 @@ export const equinotherapyContent = {
       "Terapia asistida con caballos en Club Deportivo Ecuestriando, Palmira. Contáctanos por WhatsApp para orientarte.",
   },
   hero: {
-    eyebrow: "Bienestar · Conexión",
     title: "Equinoterapia",
     support:
       "Terapia asistida con caballos en un entorno cercano y seguro.",
@@ -33,7 +32,7 @@ export const equinotherapyContent = {
   editorial: {
     eyebrow: "Conexión · Bienestar",
     headline: "El caballo como compañero de bienestar",
-    body: "En Ecuestriando ofrecemos equinoterapia: terapia asistida con caballos. Acompañamos procesos de bienestar a través del vínculo con el animal, en coherencia con nuestros pilares de educación, conexión y bienestar.",
+    body: "En Ecuestriando ofrecemos **equinoterapia**: *terapia asistida con caballos*. Acompañamos procesos de bienestar a través del vínculo con el animal, en coherencia con nuestros pilares de *educación, conexión y bienestar*.",
     pulses: [
       {
         label: "Llegar",

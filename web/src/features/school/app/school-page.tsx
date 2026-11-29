@@ -38,12 +38,22 @@ export function SchoolPage() {
         headline={classSession.headline}
         body={
           <>
-            En Ecuestriando enseñamos equitación en caballo de paso con el
-            método Lupe, con el que forman campeones en esta modalidad. Un
-            equipo multidisciplinario acompaña el proceso deportivo de{" "}
-            <strong className="font-semibold text-secondary">
+            En Ecuestriando enseñamos{" "}
+            <span className="font-semibold text-secondary">
+              equitación en caballo de paso
+            </span>{" "}
+            con el{" "}
+            <span className="underline decoration-primary/70 decoration-2 underline-offset-[3px]">
+              método Lupe
+            </span>
+            , con el que forman campeones en esta modalidad. Un{" "}
+            <span className="font-semibold text-secondary">
+              equipo multidisciplinario
+            </span>{" "}
+            acompaña el proceso deportivo de{" "}
+            <span className="font-semibold text-secondary">
               niños, jóvenes y adultos
-            </strong>
+            </span>
             .
           </>
         }

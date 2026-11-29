@@ -2,13 +2,13 @@
 
 **Unidad:** 4 · **Ruta:** `/about` · **Label UI:** Nosotros  
 **Depende de:** [`03-equinotherapy.md`](03-equinotherapy.md)  
-**Gate:** historia / pilares legibles; equipo oculto o “por confirmar”; sin biografías inventadas.
+**Gate:** historia / pilares legibles; equipo oculto; sin biografías inventadas; página visual (poco texto, media + bullets).
 
 ---
 
 ## Objetivo
 
-Contar quiénes somos: Club Deportivo Ecuestriando, Palmira, slogan y pilares. Historia larga y misión/visión detalladas quedan `[por confirmar]` con intro honesta.
+Mostrar cómo es la familia Ecuestriando: Club Deportivo en Palmira, slogan y pilares, con splits imagen|texto, galería + pilares unidos, avales con cifras de club y reseñas.
 
 ---
 
@@ -25,16 +25,15 @@ Contar quiénes somos: Club Deportivo Ecuestriando, Palmira, slogan y pilares. H
 
 ## Orden de secciones
 
-1. PageHero (`full`)
-2. EditorialSplit (`overlay` o `side`) — historia / intro
-3. PillarMoments — pilares ampliados
-4. AvalesStrip
-5. TeamGrid — **omitir o placeholder** hasta nombres
-6. MediaGallery (`grid`)
-7. *(shell)* ContactLocation
-8. *(shell)* Footer
+1. PageHero (`full`) — ceja + highlights; **sin CTA marcado**
+2. EditorialSplit (`side`, `imagePosition="left"`) — quiénes somos (2 párrafos + 2 bullets)
+3. PillarMoments — título + subtítulo + galería uniforme + 3 cards (scroll horizontal en mobile)
+4. AvalesStrip — título + subtítulo; logos + cifras en la misma fila
+5. ReviewList (`marquee`)
+6. *(shell)* ContactLocation
+7. *(shell)* Footer
 
-CtaBand opcional; no obligatorio si el hero + ContactLocation bastan.
+**Omitir:** TeamGrid · CtaBand · MediaGallery · EditorialSplit gallery “sede” · video hasta asset confirmado.
 
 ---
 
@@ -44,80 +43,72 @@ CtaBand opcional; no obligatorio si el hero + ContactLocation bastan.
 | --- | --- |
 | Ceja | Nosotros |
 | `h1` | Transformando vidas |
-| Apoyo | Club Deportivo Ecuestriando. Una escuela y club ecuestre en Palmira que une educación, conexión y bienestar. |
-| CTA primario | **Agenda tu clase** → WhatsApp |
-| CTA secundario | **Ir a la escuela** → `/school` |
-| Imagen | Familia / comunidad con caballos — `[por confirmar]` |
+| Apoyo | Club Deportivo Ecuestriando… educación, conexión y bienestar. |
+| Highlights | Pilares · Sede Palmira · Avales |
+| CTA | Ninguno |
 
 ---
 
-## 2. EditorialSplit — historia
+## 2. EditorialSplit — quiénes somos
 
 | Campo | Contenido |
 | --- | --- |
+| Ceja | Sobre Ecuestriando |
 | Headline | Quiénes somos |
-| Cuerpo (confirmado) | Somos **Club Deportivo Ecuestriando**, ubicados en el km 1 vía a Pradera, Palmira, Valle del Cauca. Estamos avalados por **Fedequinas** y **Asdeoccidente**. Acompañamos a quienes quieren aprender equitación y chalanería, a familias que buscan equinoterapia, y a quienes viven experiencias de estimulación, edad de oro o monta recreativa. |
-| Nota | Historia extendida, misión y visión en copy largo: **por confirmar**. No rellenar con texto genérico inventado. |
-| Slogan accent | Transformando vidas |
-| CTA | **Hablar con nosotros** → `/contact` o WhatsApp |
-| Imagen | `[por confirmar]` |
+| Cuerpo | Dos párrafos; `*peso*` (semibold) y `**subrayado**` con moderación |
+| Bullets | 2 ítems; énfasis mixto |
+| Imagen | Pista / persona–caballo |
 
 ---
 
-## 3. PillarMoments — ampliado
+## 3. PillarMoments
 
-**Título:** Nuestros pilares
-
-| Pilar | Texto |
+| Campo | Contenido |
 | --- | --- |
-| Educación | Enseñamos con método y respeto: desde el caballo de paso hasta el acompañamiento deportivo. |
-| Conexión | Creemos en el vínculo entre personas y caballos como experiencia humana, no solo técnica. |
-| Bienestar | Cuidamos procesos de terapia, estimulación y actividades para todas las edades. |
-
-Misma pieza que Home; copy más largo permitido en esta página.
+| Título | Una sede donde el vínculo se vive |
+| Subtítulo | Palmira · formar/acompañar · Transformando vidas |
+| Galería | 4 fotos, **mismo** `aspect-[4/3]` en desktop y mobile |
+| Pilares | Educación · Conexión · Bienestar — icono + título en fila; **mobile:** carrusel horizontal |
 
 ---
 
-## 4. AvalesStrip
+## 4. AvalesStrip + cifras
 
 | Campo | Contenido |
 | --- | --- |
 | Título | Avalados por |
-| Texto | Fedequinas · Asdeoccidente |
-| Logos | Assets oficiales `[por confirmar]`; si no hay logo, tipografía Montserrat suficiente |
+| Subtítulo | Respaldados por federaciones del sector ecuestre en Palmira. (**no** repetir Fedequinas/Asdeoccidente en texto) |
+| Logos | Fedequinas · Asdeoccidente (izquierda) |
+| Cifras | Misma fila a la derecha; número + label; divisores verticales naranja |
+
+**Métricas provisionales (maqueta):**
+
+| Valor | Label |
+| --- | --- |
+| 8+ | Años acompañando |
+| 120+ | Estudiantes |
+| 15 | Personas en el equipo |
+| 80+ | Familias |
 
 ---
 
-## 5. TeamGrid
+## 5. ReviewList — `marquee`
 
-| Estado | Comportamiento |
-| --- | --- |
-| Sin nombres en KB | **No renderizar** la sección, o un único mensaje: **Equipo por confirmar.** |
-| Con datos | Foto · nombre · rol — solo lo confirmado |
-
-Instructores / equipo terapéutico: `[por confirmar]` en KB.
-
----
-
-## 6. MediaGallery — `grid`
-
-| Campo | Contenido |
-| --- | --- |
-| Título | Nuestra sede y nuestra gente |
-| Ítems | 4–6 fotos — `[por confirmar]` |
+Reseñas provisionales + badge Google (mismo patrón Home/Equino).
 
 ---
 
 ## Shell
 
-ContactLocation + Footer.
+ContactLocation + Footer (Contacto con iconos MapPin / Phone / Mail).
 
 ---
 
 ## Criterios de aceptación
 
-- [ ] `h1` = Transformando vidas (o el del hero; un solo H1)
-- [ ] Sin biografías ni misión/visión inventadas
-- [ ] Pilares Educación · Conexión · Bienestar visibles
-- [ ] Avales Fedequinas y Asdeoccidente
-- [ ] TeamGrid no inventa personas
+- [ ] Quiénes somos: 2 párrafos + 2 bullets
+- [ ] Galería PillarMoments con alturas iguales
+- [ ] Pilares scroll horizontal en mobile
+- [ ] Cifras en fila clara con divisores naranja; sin panel oscuro
+- [ ] Sin sección “Palmira / sede y gente”
+- [ ] Footer Contacto con iconos

@@ -17,7 +17,7 @@ Banner a sangre (LCP). Una imagen de fondo con overlay legible; copy encima.
 | Campo | Notas |
 | --- | --- |
 | `ratingBadge` (opcional) | Slot encima del h1 — normalmente `GoogleRatingBadge`. Único elemento sobre el título. |
-| `eyebrow` (opcional) | Ceja Montserrat uppercase (ej. Escuela · Caballo de paso) |
+| `eyebrow` (opcional) | `SectionEyebrow` — ceja Montserrat uppercase + línea corta a la izquierda (ej. Escuela · Caballo de paso) |
 | `badges` (opcional) | `{ src, alt, label }[]` — logos + nombre (ej. Fedequinas, Asdeoccidente). Omitir en Escuela. |
 | `h1` / `title` | Un solo H1 de la página; tipografía ancha y legible |
 | Apoyo | 1–2 frases Inter |
@@ -64,6 +64,14 @@ Desktop: split copy \| foto. Mobile: copy centrado + foto.
 ## PillarMoments
 
 Banda emocional de los tres pilares: **Educación · Conexión · Bienestar**. Uso en páginas internas (p. ej. Nosotros); **no** en Home tras alineación al design system.
+
+**Código:** `PillarMoments` en `@/shared/components/sections`
+
+| Campo | Notas |
+| --- | --- |
+| `title` / `support` | Headline grande + subtítulo |
+| `images` (opcional) | Galería 3–4 fotos sin captions; **mismo aspect** en todas |
+| Cards | Icono + título **en la misma fila**; descripción debajo. Desktop: grilla de 3. Mobile: carrusel horizontal (snap) |
 
 ---
 
@@ -121,7 +129,10 @@ Presentación narrativa (no lista básica). Patrón editorial del design system.
 | Campo | Notas |
 | --- | --- |
 | Media | Foto grande (persona–caballo / sede) o collage (`gallery`) |
-| `eyebrow` (opcional) | Ceja naranja uppercase encima del headline |
+| `eyebrow` (opcional) | `SectionEyebrow` — ceja naranja uppercase + línea corta encima del headline |
+| `imagePosition` | `left` (default) \| `right` — lado de la media en `side`, `dark` y `gallery`. No aplica a `overlay`. |
+| `body` | `string` o `string[]`. `RichText`: `*frase*` → semibold; `**frase**` → subrayado primary (usar con moderación) |
+| `bullets` (opcional) | Lista corta con punto naranja; mismas marcas |
 | Panel | Fondo cream/blanco; cita slogan o headline; cuerpo; CTA opcional |
 | Pulsos (opcional) | 2–3 frases cortas numeradas o con label (llegar · vincularse · transformar) |
 | CTA | Si es WhatsApp → mismo `WhatsAppCta` verde del sitio (label configurable) |
@@ -131,11 +142,24 @@ Presentación narrativa (no lista básica). Patrón editorial del design system.
 | Id | Layout |
 | --- | --- |
 | `overlay` | Desktop: panel superpuesto sobre la foto. Mobile: foto arriba, panel debajo (sin solape apretado) |
-| `side` | Dos columnas clásicas (media | copy), sin overlay |
-| `dark` | Banda secondary con copy claro (uso puntual Nosotros / cierre) |
-| `gallery` | Copy a la izquierda; collage 2×2 limpio (aspect bajo, gaps uniformes) a la derecha. Mobile: copy + grilla. Sin card enmarcada. |
+| `side` | Dos columnas clásicas (media \| copy según `imagePosition`), sin overlay |
+| `dark` | Banda secondary con copy claro (uso puntual Nosotros / cierre); media según `imagePosition` |
+| `gallery` | Collage 2×2 + copy según `imagePosition` (p. ej. `right` = copy izq., collage der.). Mobile: orden del DOM. Sin card enmarcada. |
 
 Reutilizable en Home, Escuela (método Lupe), Nosotros, Equinoterapia.
+
+---
+
+## SectionEyebrow
+
+Ceja compartida del design system. Código: `@/shared/components/ui/section-eyebrow`.
+
+| Campo | Notas |
+| --- | --- |
+| Visual | Línea corta (~24px) + label Montserrat uppercase `primary` |
+| Alineación | Centrado en mobile · izquierda desde `lg` (override con `className`) |
+
+Usar en PageHero, EditorialSplit, ClassSession, StatsBand, ProgramGrid — no reinventar la ceja inline.
 
 ---
 
@@ -288,7 +312,15 @@ Canales + WhatsApp + Maps → **ContactLocation** del shell (sin formulario mail
 
 Mención de avales Fedequinas · Asdeoccidente (texto o logos cuando existan assets).
 
-Usable en Nosotros o bajo EditorialSplit. Logos oficiales `[por confirmar]`.
+**Código:** `AvalesStrip` en `@/shared/components/sections`
+
+| Campo | Notas |
+| --- | --- |
+| Logos | `fedeequinas.png`, `asdeoccidente.jpg` |
+| `title` / `support` | Título + subtítulo (subtítulo no debe repetir nombres ya en logos) |
+| `stats` (opcional) | Misma fila que logos (desktop): número + label, separadores verticales `primary`, count-up |
+
+Usable en Nosotros. Sin `stats` queda solo con logos.
 
 ---
 
@@ -314,6 +346,7 @@ import {
   FaqList,
   EditorialSplit,
   PillarMoments,
+  AvalesStrip,
   ReviewList,
   PricingCards,
   InfoFacts,
@@ -335,17 +368,18 @@ Todas las secciones del catálogo son **dumb** (solo props). El smart layer vive
 | QuickLinksStrip | ✓ | opcional | | | | |
 | StatsBand | ✓ | | | opcional | | |
 | PillarMoments | | | | ✓ | | |
-| MediaGallery | ✓ featured | ✓ | ✓ | ✓ | | |
+| MediaGallery | ✓ featured | ✓ | ✓ | | | |
 | EditorialSplit | | opcional | ✓ | ✓ | | |
 | ProgramGrid | ✓ overlay | ✓ caballos/profs | | | | |
-| ReviewList | ✓ | ✓ + video | ✓ | | | |
+| ReviewList | ✓ | ✓ + video | ✓ | ✓ | | |
 | FaqList | ✓ | ✓ | ✓ | | opcional | |
 | PricingCards | | ✓ | | | | |
 | InfoFacts | | ✓ | ✓ | | | |
 | EventList | | | | | | ✓ |
+| AvalesStrip | | | | ✓ + stats | | |
 | CtaBand | | ✓ | | | | |
 | ContactChannels | | | | | ✓ | |
 | ContactLocation (shell) | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-| TeamGrid | | | | ✓* | | |
+| TeamGrid | | | | omitir* | | |
 
-\* Solo si hay datos; si no, omitir.
+\* Solo si hay bios confirmadas en KB; si no, omitir.
