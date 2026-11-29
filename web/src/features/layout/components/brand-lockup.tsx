@@ -29,7 +29,6 @@ export function BrandLockup({
         width={48}
         height={48}
         className="size-11 rounded-full object-cover"
-        priority
       />
       <span className="flex flex-col leading-tight">
         <span

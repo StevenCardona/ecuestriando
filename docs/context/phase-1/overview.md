@@ -22,7 +22,7 @@ A fast Next.js site for Club Deportivo Ecuestriando (Palmira). Clear paths to Wh
 | School | `/school` (Escuela) | Not started |
 | Equinotherapy | `/equinotherapy` (Equinoterapia) | Not started |
 | About | `/about` (Nosotros) | Done |
-| Contact | `/contact` (Contacto) | Not started |
+| Contact | `/contact` (Contacto) | Done |
 | Events | `/events` (Eventos) | Done |
 
 Shared on every public page: **Header** · page body · **ContactLocation** (channels + WhatsApp + Maps; no mailto form) · **Footer**. Mobile: hamburger drawer.

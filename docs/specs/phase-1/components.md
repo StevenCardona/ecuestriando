@@ -347,6 +347,7 @@ import {
   EditorialSplit,
   PillarMoments,
   AvalesStrip,
+  ContactChannels,
   ReviewList,
   PricingCards,
   InfoFacts,
@@ -377,6 +378,7 @@ Todas las secciones del catálogo son **dumb** (solo props). El smart layer vive
 | InfoFacts | | ✓ | ✓ | | | |
 | EventList | | | | | | ✓ |
 | AvalesStrip | | | | ✓ + stats | | |
+| ContactChannels | | | | | ✓ | |
 | CtaBand | | ✓ | | | | |
 | ContactChannels | | | | | ✓ | |
 | ContactLocation (shell) | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |

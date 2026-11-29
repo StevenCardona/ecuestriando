@@ -6,13 +6,15 @@ import { siteConfig } from "@/shared/config/site"
 
 export function ContactLocation() {
   return (
-    <section className="relative isolate overflow-hidden">
+    <section id="ubicacion" className="relative isolate scroll-mt-24 overflow-hidden">
       <Image
         src="/images/socios.webp"
         alt=""
         fill
         className="object-cover"
-        sizes="100vw"
+        sizes="(max-width: 1280px) 100vw, 1280px"
+        quality={60}
+        loading="lazy"
       />
       <div className="absolute inset-0 bg-gradient-to-r from-secondary/95 via-secondary/88 to-secondary/65" />
 

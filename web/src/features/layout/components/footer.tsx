@@ -17,9 +17,9 @@ export function Footer() {
         </div>
 
         <div>
-          <h2 className="font-ui text-sm font-bold tracking-wide uppercase">
+          <p className="font-ui text-sm font-bold tracking-wide uppercase">
             Menú
-          </h2>
+          </p>
           <ul className="mt-4 flex flex-col gap-2">
             {navItems.map((item) => (
               <li key={item.href}>
@@ -35,9 +35,9 @@ export function Footer() {
         </div>
 
         <div>
-          <h2 className="font-ui text-sm font-bold tracking-wide uppercase">
+          <p className="font-ui text-sm font-bold tracking-wide uppercase">
             Contacto
-          </h2>
+          </p>
           <ul className="mt-4 flex flex-col gap-2.5 text-sm text-cream/85">
             <li className="inline-flex items-start gap-2">
               <MapPin className="mt-0.5 size-4 shrink-0" aria-hidden />
@@ -63,9 +63,9 @@ export function Footer() {
             </li>
           </ul>
 
-          <h2 className="mt-6 font-ui text-sm font-bold tracking-wide uppercase">
+          <p className="mt-6 font-ui text-sm font-bold tracking-wide uppercase">
             Redes
-          </h2>
+          </p>
           <SocialLinks
             variant="text"
             className="mt-4 flex-col items-start gap-2"

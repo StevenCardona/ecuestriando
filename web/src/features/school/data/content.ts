@@ -4,7 +4,7 @@ export const schoolContent = {
   seo: {
     title: "Escuela de Chalanería · Ecuestriando Palmira",
     description:
-      "Equitación en caballo de paso con método Lupe. Tarifas, horarios y matrícula. Agenda tu clase en Ecuestriando, Palmira.",
+      "Escuela de chalanería y caballo criollo de paso en Palmira con método Lupe. Clases para niños, jóvenes y adultos. Tarifas, horarios y matrícula. Agenda por WhatsApp.",
   },
   hero: {
     title: "Escuela de Chalanería y caballo de paso",

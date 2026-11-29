@@ -1,13 +1,28 @@
+import dynamic from "next/dynamic"
 import { HeartHandshake, MessageCircle, Users } from "lucide-react"
 import {
   PageHero,
   EditorialSplit,
   InfoFacts,
   MediaGallery,
-  ReviewList,
   FaqList,
 } from "@/shared/components/sections"
+import { FaqJsonLd } from "@/shared/components/seo/faq-json-ld"
 import { equinotherapyContent } from "@/features/equinotherapy/data/content"
+
+const ReviewList = dynamic(
+  () =>
+    import("@/shared/components/sections/review-list").then(
+      (m) => m.ReviewList
+    ),
+  {
+    loading: () => (
+      <div className="mx-auto max-w-7xl px-5 py-14 lg:px-12" aria-hidden>
+        <div className="h-40 animate-pulse rounded-xl bg-peach/70" />
+      </div>
+    ),
+  }
+)
 
 const forWhomIcons = {
   users: Users,
@@ -21,6 +36,7 @@ export function EquinotherapyPage() {
 
   return (
     <>
+      <FaqJsonLd items={faq.items} />
       <PageHero
         variant="full"
         title={hero.title}

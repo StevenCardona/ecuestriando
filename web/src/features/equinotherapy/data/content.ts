@@ -7,7 +7,7 @@ export const equinotherapyContent = {
   seo: {
     title: "Equinoterapia · Ecuestriando Palmira",
     description:
-      "Terapia asistida con caballos en Club Deportivo Ecuestriando, Palmira. Contáctanos por WhatsApp para orientarte.",
+      "Equinoterapia y terapia asistida con caballos en Club Deportivo Ecuestriando, km 1 vía a Pradera, Palmira. Bienestar, conexión y acompañamiento. WhatsApp 322 952 2069.",
   },
   hero: {
     title: "Equinoterapia",

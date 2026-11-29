@@ -3,7 +3,7 @@ export const siteConfig = {
   longName: "Club Deportivo Ecuestriando",
   slogan: "Transformando vidas",
   description:
-    "Club Deportivo Ecuestriando en Palmira. Educación, conexión y bienestar con caballos. Agenda tu clase por WhatsApp.",
+    "Club Deportivo Ecuestriando en Palmira, Valle del Cauca. Escuela de chalanería, caballo de paso, equinoterapia y más. Agenda tu clase por WhatsApp.",
   siteUrl: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
   locale: "es-CO",
   phoneDisplay: "322 952 2069",

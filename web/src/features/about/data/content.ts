@@ -1,8 +1,8 @@
 export const aboutContent = {
   seo: {
-    title: "Nosotros · Ecuestriando",
+    title: "Nosotros · Ecuestriando Palmira",
     description:
-      "Conoce Club Deportivo Ecuestriando en Palmira. Educación, conexión y bienestar. Transformando vidas.",
+      "Conoce Club Deportivo Ecuestriando en km 1 vía a Pradera, Palmira. Educación, conexión y bienestar con caballos. Avalados por Fedequinas y Asdeoccidente. Transformando vidas.",
   },
   hero: {
     eyebrow: "Nosotros",

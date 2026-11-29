@@ -1,14 +1,42 @@
+import dynamic from "next/dynamic"
 import {
   PageHero,
   GoogleRatingBadge,
   ClassSession,
   MediaGallery,
-  ProgramGrid,
-  ReviewList,
   PricingCards,
   FaqList,
 } from "@/shared/components/sections"
+import { FaqJsonLd } from "@/shared/components/seo/faq-json-ld"
 import { schoolContent } from "@/features/school/data/content"
+
+const ProgramGrid = dynamic(
+  () =>
+    import("@/shared/components/sections/program-grid").then(
+      (m) => m.ProgramGrid
+    ),
+  {
+    loading: () => (
+      <div className="mx-auto max-w-7xl px-5 py-14 lg:px-12" aria-hidden>
+        <div className="h-40 animate-pulse rounded-xl bg-peach/70" />
+      </div>
+    ),
+  }
+)
+
+const ReviewList = dynamic(
+  () =>
+    import("@/shared/components/sections/review-list").then(
+      (m) => m.ReviewList
+    ),
+  {
+    loading: () => (
+      <div className="mx-auto max-w-7xl px-5 py-14 lg:px-12" aria-hidden>
+        <div className="h-40 animate-pulse rounded-xl bg-peach/70" />
+      </div>
+    ),
+  }
+)
 
 export function SchoolPage() {
   const {
@@ -24,6 +52,7 @@ export function SchoolPage() {
 
   return (
     <>
+      <FaqJsonLd items={faq.items} />
       <PageHero
         variant="full"
         title={hero.title}

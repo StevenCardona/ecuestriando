@@ -13,6 +13,8 @@ export function SafeImage({
   frameClassName,
   className,
   priority,
+  sizes = "(max-width: 768px) 100vw, 50vw",
+  quality = 70,
   ...props
 }: SafeImageProps) {
   return (
@@ -27,7 +29,8 @@ export function SafeImage({
         alt={alt}
         className={cn("object-cover", className)}
         fill
-        sizes="(max-width: 768px) 100vw, 50vw"
+        sizes={sizes}
+        quality={quality}
         priority={priority}
         loading={priority ? undefined : "lazy"}
         {...props}

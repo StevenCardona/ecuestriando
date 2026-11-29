@@ -27,7 +27,7 @@ This board tracks docs readiness and build units.
 | School | [`02-school.md`](../../specs/phase-1/02-school.md) | Done |
 | Equinotherapy | [`03-equinotherapy.md`](../../specs/phase-1/03-equinotherapy.md) | Done |
 | About | [`04-about.md`](../../specs/phase-1/04-about.md) | Done |
-| Contact | [`05-contact.md`](../../specs/phase-1/05-contact.md) | Not started |
+| Contact | [`05-contact.md`](../../specs/phase-1/05-contact.md) | Done |
 | Events | [`06-events.md`](../../specs/phase-1/06-events.md) | Done |
 
 ## Notes
@@ -38,8 +38,10 @@ This board tracks docs readiness and build units.
 - Home: ReviewList antes del FAQ; anclas estimulación/edad/monta → WhatsApp.
 - Equinotherapy: Hero + highlights · Editorial `gallery` (WhatsAppCta verde, Llegar/Conectar/Crecer) · Para quién · Gallery · Reviews+video · FAQ. Marquee ReviewList sin huecos.
 - Events: Hero (3 highlights, sin CTAs) + EventList (11 demos, 8 visibles, Ver todos con carga fake; Escríbenos solo en próximos; pasados atenuados). Sin CtaBand ni `/events/[slug]`.
-- About: Hero · Quiénes somos (2 párrafos + bullets) · PillarMoments (galería uniforme + pilares scroll mobile) · AvalesStrip + cifras en fila · ReviewList. Sin sede gallery ni TeamGrid.
-- Footer Contacto: iconos MapPin / Phone / Mail.
+- About: Hero · Quiénes somos (2 párrafos + bullets) · PillarMoments · AvalesStrip + cifras · ReviewList.
+- Contact: Hero compact · ContactChannels · FAQ corto · shell ContactLocation (`#ubicacion`).
+- Footer Contacto: iconos MapPin / Phone / Mail; labels sin h2.
+- SEO/perf: `buildPageMetadata` (canonical/OG/twitter), Organization+FAQ JSON-LD, opengraph-image, AVIF/WebP, un solo LCP priority (sin FullPageLoader), dynamic below-fold, marquee DOM reducido.
 - ContactLocation CTA: **Chatea con nosotros** (consulta general). Equino: WhatsApp solo en hero; ceja del banner quitada.
 - Shared: PageHero degradado L→R; `SectionEyebrow` (línea + ceja); EditorialSplit `imagePosition`; AvalesStrip; MediaGallery mobile 1 tile/fila; favicon `logo.ico`; tonos opcionales cream/peach en secciones.
 - Visual: tokens DS, gradiente cream/peach, nav activa naranja, pills.

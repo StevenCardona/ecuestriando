@@ -217,6 +217,8 @@ export function EditorialSplit({
             alt={item.alt}
             aspectClassName={galleryAspects[index % galleryAspects.length]}
             frameClassName="shadow-[var(--shadow-card)]"
+            sizes="(max-width: 1024px) 50vw, 25vw"
+            quality={65}
           />
         ))}
       </div>

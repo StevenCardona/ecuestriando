@@ -1,7 +1,7 @@
 ﻿import type { Metadata } from "next"
 import { Inter, Montserrat, Playfair_Display } from "next/font/google"
 import { AppProviders } from "@/shared/lib/providers"
-import { FullPageLoader } from "@/shared/components/page-loader"
+import { OrganizationJsonLd } from "@/shared/components/seo/organization-json-ld"
 import { siteConfig } from "@/shared/config/site"
 import "./globals.css"
 
@@ -30,16 +30,20 @@ export const metadata: Metadata = {
     template: `%s | ${siteConfig.name}`,
   },
   description: siteConfig.description,
+  robots: { index: true, follow: true },
   icons: {
-    icon: [{ url: "/images/logo.ico", type: "image/x-icon" }],
-    shortcut: "/images/logo.ico",
-    apple: "/images/logo.ico",
+    icon: [{ url: "/images/logo.jpg", type: "image/jpeg", sizes: "48x48" }],
+    shortcut: "/images/logo.jpg",
+    apple: "/images/logo.jpg",
   },
   openGraph: {
     type: "website",
-    locale: siteConfig.locale,
-    siteName: siteConfig.name,
-    title: siteConfig.name,
+    locale: "es_CO",
+    siteName: siteConfig.longName,
+    description: siteConfig.description,
+  },
+  twitter: {
+    card: "summary_large_image",
     description: siteConfig.description,
   },
 }
@@ -56,7 +60,7 @@ export default function RootLayout({
     >
       <body className="min-h-full flex flex-col">
         <AppProviders>
-          <FullPageLoader />
+          <OrganizationJsonLd />
           {children}
         </AppProviders>
       </body>

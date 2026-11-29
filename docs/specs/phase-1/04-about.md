@@ -16,7 +16,7 @@ Mostrar cómo es la familia Ecuestriando: Club Deportivo en Palmira, slogan y pi
 
 | Campo | Valor |
 | --- | --- |
-| `title` | Nosotros · Ecuestriando |
+| `title` | Nosotros · Ecuestriando Palmira |
 | `description` | Conoce Club Deportivo Ecuestriando en Palmira. Educación, conexión y bienestar. Transformando vidas. |
 | `h1` | Transformando vidas |
 | `lang` | es-CO |

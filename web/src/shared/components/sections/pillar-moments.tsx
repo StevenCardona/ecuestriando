@@ -53,6 +53,8 @@ export function PillarMoments({
                 alt={item.alt}
                 aspectClassName="aspect-[4/3]"
                 frameClassName="shadow-[var(--shadow-card)]"
+                sizes="(max-width: 1024px) 50vw, 25vw"
+                quality={65}
               />
             ))}
           </div>

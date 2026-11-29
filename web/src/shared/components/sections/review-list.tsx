@@ -69,7 +69,7 @@ function ReviewCard({
 }
 
 /** Enough copies so the track is always wider than the viewport (seamless -50% loop). */
-function buildSeamlessTrack(items: readonly Review[], copies = 8) {
+function buildSeamlessTrack(items: readonly Review[], copies = 3) {
   const track: Review[] = []
   for (let i = 0; i < copies; i += 1) {
     track.push(...items)

@@ -1,11 +1,38 @@
+import dynamic from "next/dynamic"
 import {
   PageHero,
   EditorialSplit,
   PillarMoments,
-  AvalesStrip,
-  ReviewList,
 } from "@/shared/components/sections"
 import { aboutContent } from "@/features/about/data/content"
+
+const AvalesStrip = dynamic(
+  () =>
+    import("@/shared/components/sections/avales-strip").then(
+      (m) => m.AvalesStrip
+    ),
+  {
+    loading: () => (
+      <div className="mx-auto max-w-7xl px-5 py-12 lg:px-12" aria-hidden>
+        <div className="h-24 animate-pulse rounded-xl bg-peach/70" />
+      </div>
+    ),
+  }
+)
+
+const ReviewList = dynamic(
+  () =>
+    import("@/shared/components/sections/review-list").then(
+      (m) => m.ReviewList
+    ),
+  {
+    loading: () => (
+      <div className="mx-auto max-w-7xl px-5 py-14 lg:px-12" aria-hidden>
+        <div className="h-40 animate-pulse rounded-xl bg-peach/70" />
+      </div>
+    ),
+  }
+)
 
 export function AboutPage() {
   const { hero, whoWeAre, family, avales, reviews } = aboutContent

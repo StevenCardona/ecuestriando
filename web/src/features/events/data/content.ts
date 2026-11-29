@@ -116,9 +116,9 @@ export const demoEvents: EventItem[] = [
 
 export const eventsContent = {
   seo: {
-    title: "Eventos · Ecuestriando",
+    title: "Eventos · Ecuestriando Palmira",
     description:
-      "Cabalgatas y encuentros ecuestres en Club Deportivo Ecuestriando, Palmira. Pregunta por WhatsApp.",
+      "Cabalgatas, encuentros ecuestres y actividades en Club Deportivo Ecuestriando, Palmira. Consulta por WhatsApp al 322 952 2069.",
   },
   hero: {
     eyebrow: "Eventos",

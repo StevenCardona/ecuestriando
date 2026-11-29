@@ -4,7 +4,7 @@ export const homeContent = {
   seo: {
     title: "Ecuestriando · Escuela y club ecuestre en Palmira",
     description:
-      "Club Deportivo Ecuestriando en Palmira. Educación, conexión y bienestar con caballos. Agenda tu clase por WhatsApp.",
+      "Club Deportivo Ecuestriando en Palmira, Valle del Cauca. Escuela de chalanería, caballo de paso, equinoterapia y más. Avalados por Fedequinas. Agenda por WhatsApp.",
   },
   hero: {
     title: "Conectando personas con caballos.",

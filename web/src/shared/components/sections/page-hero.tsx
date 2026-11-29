@@ -57,8 +57,9 @@ export function PageHero({
         alt={image.alt}
         fill
         priority
+        quality={80}
         className="object-cover"
-        sizes="100vw"
+        sizes="(max-width: 1280px) 100vw, 1280px"
       />
       <div className="absolute inset-0 bg-gradient-to-r from-secondary/97 via-secondary/78 to-secondary/40" />
       <div className="absolute inset-0 bg-gradient-to-t from-secondary/85 via-secondary/20 to-transparent" />
